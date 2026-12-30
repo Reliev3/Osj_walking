@@ -50,13 +50,13 @@
       ],
       "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_01.webp",
-      "duration_sec": 140,
+      "duration_sec": 128,
       "content": {
         "en": {
           "title": "Plaza Colón",
           "subtitle": "Gateway to the Walled City",
           "audio": "assets/audio/en/stop_01.mp3",
-          "transcript": ""
+          "transcript": "Welcome to Old San Juan. Stand where you can see the tall white column at the center of this square, with Christopher Columbus on top and the yellow Teatro Tapia behind you. You are at Plaza Colón, the eastern doorway of the old walled city — and for centuries, this open ground was not a plaza at all. It was a wall.\n\nThe city you are about to walk was formally established here on this rocky islet in 1521, after the first Spanish settlement at Caparra, across the bay, proved unhealthy and inconvenient. Spain needed this harbor: a protected port on the sailing route between Europe and its American empire. So the town grew behind stone walls, and its main land gate, the Puerta de Santiago, stood right about where you are standing. Everyone arriving overland passed through that gate, and the open ground beside it became known as Plaza Santiago.\n\nThe statue changed the name. In 1893, Spain marked four hundred years since Columbus reached Puerto Rico in 1493, on his second voyage, and raised this marble monument. People began calling the square Plaza Colón, and the older name faded. It is worth pausing on that: this island was Borikén, home to the Taíno people, long before 1493, and their world collapsed under colonization. The statue tells one version of the story; the city around you holds many more.\n\nJust four years after the statue went up, in May 1897, the eastern wall and the Santiago Gate were demolished. The walled city was bursting, and the wall was seen as an obstacle to growth. So the doorway you entered through no longer exists — which makes this square the perfect place to begin: a gate that vanished, opening into a city that survived.\n\nWhen you are ready, walk north toward the massive stone fortress rising ahead of you. That is Castillo San Cristóbal, and it is our next stop."
         },
         "es": {
           "title": "Plaza Colón",
@@ -93,13 +93,13 @@
       ],
       "trigger_radius_m": 30,
       "illustration": "assets/illustrations/stop_02.webp",
-      "duration_sec": 165,
+      "duration_sec": 118,
       "content": {
         "en": {
           "title": "Castillo San Cristóbal",
           "subtitle": "Eastern Land Defense",
           "audio": "assets/audio/en/stop_02.mp3",
-          "transcript": ""
+          "transcript": "Look up. The fortress filling your view is Castillo San Cristóbal, and the first thing to understand is its direction: it faces east, inland. El Morro, which we will visit later, guards the sea. San Cristóbal guards the land — because San Juan learned the hard way that enemies could land down the coast and march on the city from behind.\n\nThat lesson came early. English forces under the Earl of Cumberland took San Juan from the land side in 1598, and the Dutch attacked in 1625. Spain responded by building here, starting in 1634, and then kept building for a century and a half. The great expansion came after 1765, under the Irish-born engineer Tomás O'Daly, working for a reforming Spanish Crown. When San Cristóbal was completed in 1783, it covered about twenty-seven acres, rose some one hundred fifty feet above the sea, and could mount hundreds of cannon. It was, and remains, the largest fortification Spain ever built in the Americas.\n\nHere is the remarkable part: it worked by existing. In April 1797, a British invasion force under General Ralph Abercromby landed east of the city — and never reached it. The layered defenses, of which this castle was the anchor, stopped them, and after about two weeks the British withdrew. San Cristóbal did not need to fire its great guns in anger that day; its presence was the argument.\n\nIf you go inside, look for the tunnels, the cisterns that stored rainwater for a siege, and the little sentry box the soldiers nicknamed the Devil's garita, wrapped in a legend about a sentry who vanished from his post.\n\nWhen you are ready, we continue west along Calle Norzagaray, the road that runs along the northern wall, with the Atlantic on your right."
         },
         "es": {
           "title": "Castillo San Cristóbal",
@@ -136,13 +136,13 @@
       ],
       "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_03.webp",
-      "duration_sec": 130,
+      "duration_sec": 118,
       "content": {
         "en": {
           "title": "Calle Norzagaray & La Perla",
           "subtitle": "Along the Northern Wall",
           "audio": "assets/audio/en/stop_03.mp3",
-          "transcript": ""
+          "transcript": "Pause here on Calle Norzagaray and look north, over the wall, toward the Atlantic. Below you, between the city wall and the rocky shore, is the neighborhood of La Perla — a community of brightly painted houses stretched along about six hundred meters of coast. From up here it photographs beautifully. Its history deserves more than a photograph.\n\nLa Perla exists because of a line: the wall. Under Spanish colonial law, certain things had to stay outside the walled city — the cemetery, the slaughterhouse, and the homes of enslaved people and free Black servants. In the eighteenth century, the city's slaughterhouse, El Matadero, was built on this shore, next to the Santa María Magdalena de Pazzis Cemetery you can see to the west. The people forced to live outside the walls built their homes around it. Later, jíbaros — farmers coming in from the countryside to sell in the city market — settled here too. The name La Perla, the pearl, came from a small Spanish coastal fortification, the Revellín de la Perla, that once stood on this rock.\n\nSo this is not a neighborhood that simply appeared. It was assembled at the exact spot where the colonial city pushed the people it depended on but would not house. Over the twentieth century, government renewal programs demolished many homes here, with promises of replacement housing that often went unfulfilled — and still the community held on, a few hundred residents strong, in the shadow of the wall that excluded their ancestors.\n\nPlease take this in respectfully: La Perla is a living neighborhood, not a backdrop. We view it from the wall; we do not wander in uninvited.\n\nContinue west along Calle Norzagaray. The great green lawn ahead, and the fortress beyond it, is El Morro."
         },
         "es": {
           "title": "Calle Norzagaray & La Perla",
@@ -179,13 +179,13 @@
       ],
       "trigger_radius_m": 35,
       "illustration": "assets/illustrations/stop_04.webp",
-      "duration_sec": 180,
+      "duration_sec": 118,
       "content": {
         "en": {
           "title": "Castillo San Felipe del Morro",
           "subtitle": "Six Levels Above the Atlantic",
           "audio": "assets/audio/en/stop_04.mp3",
-          "transcript": ""
+          "transcript": "You are standing before El Morro — Castillo San Felipe del Morro — on the rocky headland where the Atlantic meets the entrance to San Juan Bay. Look at how it steps down toward the water in six levels. That is not decoration. Each tier held cannon, so that any ship trying to enter the harbor faced fire from above, from the side, and almost from the waterline.\n\nSpain authorized defenses here in 1539, beginning with a modest tower. In 1587, engineers Juan de Tejada and the Italian Bautista Antonelli drew the grand design you still see, and building continued, in stages, for two centuries. El Morro reached its present form in 1787: walls up to twenty-five feet thick, a dry moat, ramps instead of stairs so heavy guns could be rolled between levels, and everywhere those domed sentry boxes, the garitas, now a symbol of Puerto Rico itself. Step into one if you go inside, and imagine a single soldier standing there through a long night, watching for sails.\n\nThe fort earned its reputation. In 1595, Sir Francis Drake attacked by sea and was beaten off — Spanish gunners even put a cannonball through the cabin of his flagship. The English took El Morro from the land in 1598, but disease drove them out within months. The Dutch failed in 1625. And on May 12, 1898, United States warships bombarded San Juan for about three hours. Stone built to stop wooden sailing ships could not answer modern naval guns. Spain ceded Puerto Rico to the United States that December — El Morro changed flags by treaty, not by storm.\n\nWhen you are ready, turn back toward the city. The long three-story building facing the lawn is our next stop, the Cuartel de Ballajá."
         },
         "es": {
           "title": "Castillo San Felipe del Morro",
@@ -222,13 +222,13 @@
       ],
       "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_05.webp",
-      "duration_sec": 135,
+      "duration_sec": 111,
       "content": {
         "en": {
           "title": "Cuartel de Ballajá",
           "subtitle": "Courtyard of the Barracks",
           "audio": "assets/audio/en/stop_05.mp3",
-          "transcript": ""
+          "transcript": "Face the long, pale, three-story building across the lawn. This is the Cuartel de Ballajá, and if El Morro is the sword of old San Juan, Ballajá was its barracks — the place where the soldiers who manned those walls actually lived.\n\nIt was built between 1854 and 1864 to house Spanish and Puerto Rican regiments and their families — around a thousand people, with storerooms, kitchens, dining rooms, jail cells, and stables for horses, all arranged around a vast arcaded courtyard. To make room, six blocks of the old Ballajá neighborhood were expropriated and demolished in 1853, a reminder that even in the nineteenth century, this military city rebuilt itself by clearing the homes of its own people.\n\nBallajá holds a particular distinction: it was the last large-scale building project of the Spanish Crown in the Americas. Spain finished it barely three decades before losing Puerto Rico altogether. And the building felt that ending directly — on May 12, 1898, shells from the United States naval bombardment damaged its northeast side, the same morning El Morro was hit. After the change of sovereignty, the United States Army used it as barracks, and later as a hospital.\n\nToday the courtyard that once echoed with drill commands hosts something gentler. Since 1992, the second floor has housed the Museo de las Américas, dedicated to the history and cultures of the Americas, alongside the Puerto Rican Academy of the Spanish Language and the State Historic Preservation Office. Step inside if it is open — the courtyard alone is worth it.\n\nOur next stop takes us down into the old city streets. Head southeast toward Calle del Cristo and the cathedral."
         },
         "es": {
           "title": "Cuartel de Ballajá",
@@ -265,13 +265,13 @@
       ],
       "trigger_radius_m": 20,
       "illustration": "assets/illustrations/stop_06.webp",
-      "duration_sec": 145,
+      "duration_sec": 124,
       "content": {
         "en": {
           "title": "Catedral de San Juan Bautista",
           "subtitle": "Gothic Vaults & Blue Cobblestones",
           "audio": "assets/audio/en/stop_06.mp3",
-          "transcript": ""
+          "transcript": "You are on Calle del Cristo, in front of the Catedral de San Juan Bautista. Before you look up at the facade, look down at your feet. These blue-grey paving blocks are the adoquines, the signature surface of Old San Juan. They are not natural stone: they are cast from iron-smelting slag, which gives them that glassy blue-grey color, deepest after rain. The story every guide tells is that they arrived as ballast in Spanish ships and were unloaded to pave the streets. Recent archival research complicates that: it traces documented commercial shipments of slag pavers from England in the 1890s, ordered deliberately for these streets. Either way, what you are walking on is industrial waste turned into a city's identity — and it can be slick when wet, so mind your step.\n\nNow the cathedral. The diocese of Puerto Rico was created in 1511, among the first in the Americas, and a wooden church rose here in the years that followed. A hurricane destroyed it in 1529. The stone church built from 1535 to 1542 still survives in part: step inside, if it is open, and look up in the northeast corner for the original Gothic vaults, rare examples of the style in the Americas. Earthquakes and storms forced rebuildings, and the Baroque face you see today comes largely from a reconstruction completed in 1802.\n\nInside also rests Juan Ponce de León, Puerto Rico's first Spanish governor, who died in Havana in 1521 after being wounded in Florida. His remains were moved here from the San José Church, and his white marble tomb carries a Latin epitaph playing on his name: beneath this mass rest the bones of a lion, who by his deeds surpassed his name.\n\nContinue downhill on Calle del Cristo, toward the bay. At the bottom of the street waits a red gate in the city wall."
         },
         "es": {
           "title": "Catedral de San Juan Bautista",
@@ -308,13 +308,13 @@
       ],
       "trigger_radius_m": 22,
       "illustration": "assets/illustrations/stop_07.webp",
-      "duration_sec": 125,
+      "duration_sec": 116,
       "content": {
         "en": {
           "title": "Puerta de San Juan",
           "subtitle": "The Last Standing Sea Gate",
           "audio": "assets/audio/en/stop_07.mp3",
-          "transcript": ""
+          "transcript": "Stand in front of the great red archway. This is the Puerta de San Juan, the San Juan Gate — and it is the last of its kind. When the city walls were complete, in the 1780s, they ran about three miles around San Juan, and five gates pierced them. Each night the gates were bolted shut, and the city sealed itself against English, Dutch, and pirate raids. Of those five, this is the only one still standing.\n\nThe gate dates to the first phase of the wall's construction in the 1630s, around 1635, and it was the ceremonial entrance: the water gate, where dignitaries arriving by sea came ashore and entered the city in procession, climbing the cobbled slope of Caleta de San Juan toward the cathedral you just visited. Look at the scale of it — about sixteen feet tall, set into a wall some twenty feet thick. Step through the vaulted passage slowly and feel that thickness: this is not a doorway in a fence, it is a tunnel through a fortification.\n\nInside the passage you will find tiles with the image of Saint John the Baptist, the city's namesake. Governors arriving from Spain walked this exact route, from the harbor to the cathedral, to give thanks for a safe crossing — in a century when the Atlantic crossing itself was the first danger.\n\nThe other gates fell to the city's growth: the eastern wall and its gates were demolished in 1897 so San Juan could expand. This one survived, and it still does its job every day, letting walkers pass between the old city and the bay.\n\nGo through the gate now, and turn left along the waterfront. That tree-lined promenade is the Paseo de la Princesa."
         },
         "es": {
           "title": "Puerta de San Juan",
@@ -351,13 +351,13 @@
       ],
       "trigger_radius_m": 28,
       "illustration": "assets/illustrations/stop_08.webp",
-      "duration_sec": 140,
+      "duration_sec": 117,
       "content": {
         "en": {
           "title": "Paseo de la Princesa",
           "subtitle": "Bayfront Promenade & Raíces Fountain",
           "audio": "assets/audio/en/stop_08.mp3",
-          "transcript": ""
+          "transcript": "You are on the Paseo de la Princesa, the promenade that runs along the foot of the southwestern city walls, with San Juan Bay on one side and five centuries of masonry on the other. Take a moment to enjoy the shade — then consider that this pleasant strip of ground was once kept deliberately empty. It was a field of fire, cleared so the cannon on the walls above could shoot without obstruction.\n\nThe promenade was laid out between 1852 and 1854 and named for the Infanta Isabel, Princess of Asturias, eldest daughter of Queen Isabella the Second of Spain. Beside it stood La Princesa prison, opened in 1837, which today houses the Puerto Rico Tourism Company — the jail became the welcome office, which tells you something about how this city recycles its past.\n\nThe great bronze fountain ahead is the Raíces Fountain, the Roots Fountain, by the Spanish sculptor Luis Sanguino. It was inaugurated on May 30, 1992, for the quincentennial of Columbus's first voyage, as part of a restoration of this whole waterfront. Its figures represent the three roots of Puerto Rican identity: Taíno, African, and Spanish. Stand where you can see the fountain against the bay, with Cataño across the water, and think about how the city chose to mark five hundred years: not with another conqueror on a column, as at Plaza Colón, but with roots.\n\nIn the evenings this is where San Juan comes to stroll, buy from artisans, and watch the light change over the bay. You are walking in the local ritual now, not just the tourist one.\n\nWhen you are ready, we head back inside the walls. Walk east along the paseo, then turn up into the old city toward Plaza de Armas."
         },
         "es": {
           "title": "Paseo de la Princesa",
@@ -394,13 +394,13 @@
       ],
       "trigger_radius_m": 22,
       "illustration": "assets/illustrations/stop_09.webp",
-      "duration_sec": 135,
+      "duration_sec": 111,
       "content": {
         "en": {
           "title": "Plaza de Armas",
           "subtitle": "Civic Heart of Old San Juan",
           "audio": "assets/audio/en/stop_09.mp3",
-          "transcript": ""
+          "transcript": "You are in Plaza de Armas, the civic heart of Old San Juan. Find some shade, look at the fountain with its four marble statues, and then look north at the twin-towered building with the double arcade. That is the Alcaldía, San Juan's city hall.\n\nThis square was laid out in 1521 as the main square and marketplace of the new city, following the Spanish colonial pattern: a plaza at the center, with the institutions of power arranged around it. Its name, Plaza de Armas, comes from the Spanish troops who once drilled here. For centuries it was mostly a market — it has also been called the Plaza de las Verduras, the vegetable square — until 1851, when Governor Juan de la Pezuela remodeled it into a European-style promenade with fountains.\n\nThe four marble statues around the fountain represent the seasons: spring, summer, autumn, and winter. They were commissioned in Spain in 1856, originally for the Paseo de la Princesa outside the walls, and later moved here. There is a gentle irony in four seasons presiding over a Caribbean square, but they have stood here long enough to belong.\n\nCity hall was built in stages from 1604 to 1789, and its facade, completed in the 1840s, imitates Madrid's city hall. Inside its Sala Capitular, history turned twice: in 1812 Ramón Power y Giralt was proclaimed Puerto Rico's representative to the Spanish Cortes, and in 1873 the abolition of slavery in Puerto Rico was signed there. The square outside is for coffee and pigeons; the room upstairs changed lives.\n\nOur final stop is west, down Calle Fortaleza toward the bay: the oldest executive mansion in the Americas."
         },
         "es": {
           "title": "Plaza de Armas",
@@ -437,13 +437,13 @@
       ],
       "trigger_radius_m": 22,
       "illustration": "assets/illustrations/stop_10.webp",
-      "duration_sec": 150,
+      "duration_sec": 128,
       "content": {
         "en": {
           "title": "La Fortaleza",
           "subtitle": "Oldest Executive Mansion in the Americas",
           "audio": "assets/audio/en/stop_10.mp3",
-          "transcript": ""
+          "transcript": "Our last stop stands at the western end of Calle Fortaleza, above the bay: La Fortaleza, also called the Palacio de Santa Catalina. It looks like a palace, and it is — but it began as something else entirely. This was the first fortification Spain built on San Juan Islet, raised between 1533 and 1540 on the orders of King Charles the First of Spain, after raids by Carib warriors and rival Europeans showed the young city how exposed it was.\n\nThe original building was a medieval-style fortress: thick walls around a courtyard, with a round keep called the Torre del Homenaje, the Homage Tower, where the governor would swear loyalty to the king in times of danger. But La Fortaleza had a flaw — it stood well inside the bay, too far from the harbor mouth to command it. That is why El Morro, where we stood earlier, was begun in 1539 to do the real defending. La Fortaleza, the fortress that could not quite do its job, became instead the governor's home.\n\nIt has been captured twice: by the English in 1598, and by the Dutch in 1625, who set it on fire as they withdrew. Rebuilt in the 1640s, it absorbed a chapel of Saint Catherine, which gave it its palace name. In 1846 it was remodeled into the Neoclassical residence you see today. Spanish governors lived here, then United States-appointed governors, and since 1949, governors elected by Puerto Ricans. That unbroken line makes La Fortaleza the oldest executive mansion in continuous use in the Americas — nearly five centuries of power at one address, recognized by UNESCO in 1983 together with the forts and walls.\n\nThat completes our loop: from a vanished gate, around walls and fortresses, to the house where Puerto Rico is still governed. Gracias for walking Old San Juan with us. Take your time — the adoquines are patient, and so is this city."
         },
         "es": {
           "title": "La Fortaleza",
