@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "contentVersion": "2026.12.1",
+  "contentVersion": "2026.12.2",
   "tourId": "osj-classic-loop",
   "defaultLanguage": "en",
   "map": {
@@ -50,7 +50,7 @@
       ],
       "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_01.webp",
-      "duration_sec": 128,
+      "duration_sec": 129,
       "content": {
         "en": {
           "title": "Plaza Colón",
@@ -93,7 +93,7 @@
       ],
       "trigger_radius_m": 30,
       "illustration": "assets/illustrations/stop_02.webp",
-      "duration_sec": 118,
+      "duration_sec": 114,
       "content": {
         "en": {
           "title": "Castillo San Cristóbal",
@@ -136,7 +136,7 @@
       ],
       "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_03.webp",
-      "duration_sec": 118,
+      "duration_sec": 121,
       "content": {
         "en": {
           "title": "Calle Norzagaray & La Perla",
@@ -179,7 +179,7 @@
       ],
       "trigger_radius_m": 35,
       "illustration": "assets/illustrations/stop_04.webp",
-      "duration_sec": 118,
+      "duration_sec": 126,
       "content": {
         "en": {
           "title": "Castillo San Felipe del Morro",
@@ -222,7 +222,7 @@
       ],
       "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_05.webp",
-      "duration_sec": 111,
+      "duration_sec": 114,
       "content": {
         "en": {
           "title": "Cuartel de Ballajá",
@@ -265,7 +265,7 @@
       ],
       "trigger_radius_m": 20,
       "illustration": "assets/illustrations/stop_06.webp",
-      "duration_sec": 124,
+      "duration_sec": 125,
       "content": {
         "en": {
           "title": "Catedral de San Juan Bautista",
@@ -308,7 +308,7 @@
       ],
       "trigger_radius_m": 22,
       "illustration": "assets/illustrations/stop_07.webp",
-      "duration_sec": 116,
+      "duration_sec": 107,
       "content": {
         "en": {
           "title": "Puerta de San Juan",
@@ -351,7 +351,7 @@
       ],
       "trigger_radius_m": 28,
       "illustration": "assets/illustrations/stop_08.webp",
-      "duration_sec": 117,
+      "duration_sec": 120,
       "content": {
         "en": {
           "title": "Paseo de la Princesa",
@@ -394,7 +394,7 @@
       ],
       "trigger_radius_m": 22,
       "illustration": "assets/illustrations/stop_09.webp",
-      "duration_sec": 111,
+      "duration_sec": 117,
       "content": {
         "en": {
           "title": "Plaza de Armas",

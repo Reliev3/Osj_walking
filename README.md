@@ -47,7 +47,7 @@ pmtiles extract https://build.protomaps.com/YYYYMMDD.pmtiles public/map/osj.pmti
 | Asset | Spec |
 |---|---|
 | Illustrations | `public/assets/illustrations/stop_XX.webp`, 800×600, <120 KB. Swiss/architectural print, palette `#F0EDE6 / #1A1A1A / #B85C38 / #3A5A40 / #D8D3C8`. Current files are **PIL-generated placeholders** (`npm run placeholders`) — replace with img2img from own street-level photos (not raw Street View, for commercial ToS). |
-| Narration | `public/assets/audio/{en,es,fr,de,pt}/stop_XX.mp3`, -16 LUFS, 44.1 kHz, 96–128 kbps. 2–3 min/stop (~250–375 words), written for the ear with orientation cues. ElevenLabs `eleven_multilingual_v2` recommended. **Not yet generated.** |
+| Narration | `public/assets/audio/{en,es,fr,de,pt}/stop_XX.mp3`, -16 LUFS, 44.1 kHz, 96–128 kbps. 2–3 min/stop (~250–375 words), written for the ear with orientation cues. **EN generated 2026-12-30** with Muse built-in TTS, voice Helio (`avocado_v2:MAI_03`, masculine American, gentle/friendly), loudnorm to -16 LUFS target (measured -16.3 to -16.7 LUFS, true peak ≤ -1.39 dBTP), mono 44.1 kHz 112 kbps, ~20 min total. ES/FR/DE/PT scripts done, narration deferred. Regenerate EN with `python3 scripts/narrate_en.py`. `duration_sec` in tour.json = actual EN duration. |
 | Scripts | Fill `transcript` per language in `public/data/tour.json`. Never translate literally: *garitas, adoquines, El Morro, La Fortaleza, San Cristóbal, Calle del Cristo, Calle Norzagaray, Ballajá, Paseo de la Princesa, Puerta de San Juan*. |
 | Cache busting | Bump `contentVersion` for data changes; bump per-language `audioVersion` in `tour.json` **and** `AUDIO_VERSIONS` in `vite.config.js` when MP3s are regenerated. |
 
@@ -86,7 +86,7 @@ relative (`base: './'`), so the `/Osj_walking/` subpath works.
 
 ## Known TODOs
 
-1. **Scripts + narration**: none drafted yet — write EN master, localize ES/FR/DE/PT, generate MP3s.
+1. **Narration ES/FR/DE/PT**: scripts/transcripts done for all 5 languages; EN MP3s generated. Generate remaining languages (same voice family if possible) when scope expands.
 2. **Real illustrations**: replace placeholders via img2img style prompt (see asset specs).
 3. **Street-snapped route**: `route.geojson` is straight stop-to-stop segments; snap to
    walkable streets (OSM routing) before public launch. Mock-GPS walks the same segments.
