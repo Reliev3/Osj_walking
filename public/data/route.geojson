@@ -1,0 +1,219 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "route",
+        "name": "Old San Juan Classic Loop",
+        "distance_m": 2400,
+        "note": "Straight stop-to-stop segments \u2014 TODO street-snapped route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -66.1128,
+            18.4663
+          ],
+          [
+            -66.1112,
+            18.4675
+          ],
+          [
+            -66.1165,
+            18.4682
+          ],
+          [
+            -66.1235,
+            18.4709
+          ],
+          [
+            -66.1201,
+            18.4679
+          ],
+          [
+            -66.119,
+            18.4659
+          ],
+          [
+            -66.1206,
+            18.4648
+          ],
+          [
+            -66.1196,
+            18.4628
+          ],
+          [
+            -66.1165,
+            18.4649
+          ],
+          [
+            -66.1197,
+            18.4638
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_01",
+        "order": 1,
+        "trigger_radius_m": 25
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.1128,
+          18.4663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_02",
+        "order": 2,
+        "trigger_radius_m": 30
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.1112,
+          18.4675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_03",
+        "order": 3,
+        "trigger_radius_m": 25
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.1165,
+          18.4682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_04",
+        "order": 4,
+        "trigger_radius_m": 35
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.1235,
+          18.4709
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_05",
+        "order": 5,
+        "trigger_radius_m": 25
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.1201,
+          18.4679
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_06",
+        "order": 6,
+        "trigger_radius_m": 20
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.119,
+          18.4659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_07",
+        "order": 7,
+        "trigger_radius_m": 22
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.1206,
+          18.4648
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_08",
+        "order": 8,
+        "trigger_radius_m": 28
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.1196,
+          18.4628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_09",
+        "order": 9,
+        "trigger_radius_m": 22
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.1165,
+          18.4649
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "featureType": "stop",
+        "id": "stop_10",
+        "order": 10,
+        "trigger_radius_m": 22
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -66.1197,
+          18.4638
+        ]
+      }
+    }
+  ]
+}

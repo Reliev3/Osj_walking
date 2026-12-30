@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentVersion": "2026.12.1",
+  "tourId": "osj-classic-loop",
+  "defaultLanguage": "en",
+  "map": {
+    "pmtilesUrl": "map/osj.pmtiles",
+    "styleUrl": "map/style.json",
+    "bounds": [
+      -66.128,
+      18.46,
+      -66.105,
+      18.474
+    ],
+    "initialCenter": [
+      -66.1128,
+      18.4663
+    ],
+    "initialZoom": 16
+  },
+  "languages": {
+    "en": {
+      "label": "English",
+      "audioVersion": 1
+    },
+    "es": {
+      "label": "Español",
+      "audioVersion": 1
+    },
+    "fr": {
+      "label": "Français",
+      "audioVersion": 1
+    },
+    "de": {
+      "label": "Deutsch",
+      "audioVersion": 1
+    },
+    "pt": {
+      "label": "Português",
+      "audioVersion": 1
+    }
+  },
+  "stops": [
+    {
+      "id": "stop_01",
+      "order": 1,
+      "coordinates": [
+        -66.1128,
+        18.4663
+      ],
+      "trigger_radius_m": 25,
+      "illustration": "assets/illustrations/stop_01.webp",
+      "duration_sec": 140,
+      "content": {
+        "en": {
+          "title": "Plaza Colón",
+          "subtitle": "Gateway to the Walled City",
+          "audio": "assets/audio/en/stop_01.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "Plaza Colón",
+          "subtitle": "Puerta de entrada a la ciudad amurallada",
+          "audio": "assets/audio/es/stop_01.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "Plaza Colón",
+          "subtitle": "Porte d'entrée de la ville fortifiée",
+          "audio": "assets/audio/fr/stop_01.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "Plaza Colón",
+          "subtitle": "Tor zur ummauerten Stadt",
+          "audio": "assets/audio/de/stop_01.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "Plaza Colón",
+          "subtitle": "Porta de entrada da cidade murada",
+          "audio": "assets/audio/pt/stop_01.mp3",
+          "transcript": ""
+        }
+      }
+    },
+    {
+      "id": "stop_02",
+      "order": 2,
+      "coordinates": [
+        -66.1112,
+        18.4675
+      ],
+      "trigger_radius_m": 30,
+      "illustration": "assets/illustrations/stop_02.webp",
+      "duration_sec": 165,
+      "content": {
+        "en": {
+          "title": "Castillo San Cristóbal",
+          "subtitle": "Eastern Land Defense",
+          "audio": "assets/audio/en/stop_02.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "Castillo San Cristóbal",
+          "subtitle": "Defensa terrestre del este",
+          "audio": "assets/audio/es/stop_02.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "Castillo San Cristóbal",
+          "subtitle": "Défense terrestre de l'est",
+          "audio": "assets/audio/fr/stop_02.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "Castillo San Cristóbal",
+          "subtitle": "Östliche Landverteidigung",
+          "audio": "assets/audio/de/stop_02.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "Castillo San Cristóbal",
+          "subtitle": "Defesa terrestre do leste",
+          "audio": "assets/audio/pt/stop_02.mp3",
+          "transcript": ""
+        }
+      }
+    },
+    {
+      "id": "stop_03",
+      "order": 3,
+      "coordinates": [
+        -66.1165,
+        18.4682
+      ],
+      "trigger_radius_m": 25,
+      "illustration": "assets/illustrations/stop_03.webp",
+      "duration_sec": 130,
+      "content": {
+        "en": {
+          "title": "Calle Norzagaray & La Perla",
+          "subtitle": "Along the Northern Wall",
+          "audio": "assets/audio/en/stop_03.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "Calle Norzagaray & La Perla",
+          "subtitle": "A lo largo de la muralla norte",
+          "audio": "assets/audio/es/stop_03.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "Calle Norzagaray & La Perla",
+          "subtitle": "Le long du rempart nord",
+          "audio": "assets/audio/fr/stop_03.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "Calle Norzagaray & La Perla",
+          "subtitle": "Entlang der Nordmauer",
+          "audio": "assets/audio/de/stop_03.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "Calle Norzagaray & La Perla",
+          "subtitle": "Ao longo da muralha norte",
+          "audio": "assets/audio/pt/stop_03.mp3",
+          "transcript": ""
+        }
+      }
+    },
+    {
+      "id": "stop_04",
+      "order": 4,
+      "coordinates": [
+        -66.1235,
+        18.4709
+      ],
+      "trigger_radius_m": 35,
+      "illustration": "assets/illustrations/stop_04.webp",
+      "duration_sec": 180,
+      "content": {
+        "en": {
+          "title": "Castillo San Felipe del Morro",
+          "subtitle": "Six Levels Above the Atlantic",
+          "audio": "assets/audio/en/stop_04.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "Castillo San Felipe del Morro",
+          "subtitle": "Seis niveles sobre el Atlántico",
+          "audio": "assets/audio/es/stop_04.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "Castillo San Felipe del Morro",
+          "subtitle": "Six niveaux au-dessus de l'Atlantique",
+          "audio": "assets/audio/fr/stop_04.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "Castillo San Felipe del Morro",
+          "subtitle": "Sechs Ebenen über dem Atlantik",
+          "audio": "assets/audio/de/stop_04.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "Castillo San Felipe del Morro",
+          "subtitle": "Seis níveis acima do Atlântico",
+          "audio": "assets/audio/pt/stop_04.mp3",
+          "transcript": ""
+        }
+      }
+    },
+    {
+      "id": "stop_05",
+      "order": 5,
+      "coordinates": [
+        -66.1201,
+        18.4679
+      ],
+      "trigger_radius_m": 25,
+      "illustration": "assets/illustrations/stop_05.webp",
+      "duration_sec": 135,
+      "content": {
+        "en": {
+          "title": "Cuartel de Ballajá",
+          "subtitle": "Courtyard of the Barracks",
+          "audio": "assets/audio/en/stop_05.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "Cuartel de Ballajá",
+          "subtitle": "Patio del cuartel",
+          "audio": "assets/audio/es/stop_05.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "Cuartel de Ballajá",
+          "subtitle": "Cour de la caserne",
+          "audio": "assets/audio/fr/stop_05.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "Cuartel de Ballajá",
+          "subtitle": "Hof der Kaserne",
+          "audio": "assets/audio/de/stop_05.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "Cuartel de Ballajá",
+          "subtitle": "Pátio do quartel",
+          "audio": "assets/audio/pt/stop_05.mp3",
+          "transcript": ""
+        }
+      }
+    },
+    {
+      "id": "stop_06",
+      "order": 6,
+      "coordinates": [
+        -66.119,
+        18.4659
+      ],
+      "trigger_radius_m": 20,
+      "illustration": "assets/illustrations/stop_06.webp",
+      "duration_sec": 145,
+      "content": {
+        "en": {
+          "title": "Catedral de San Juan Bautista",
+          "subtitle": "Gothic Vaults & Blue Cobblestones",
+          "audio": "assets/audio/en/stop_06.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "Catedral de San Juan Bautista",
+          "subtitle": "Bóvedas góticas y adoquines azules",
+          "audio": "assets/audio/es/stop_06.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "Catedral de San Juan Bautista",
+          "subtitle": "Voûtes gothiques et pavés bleus",
+          "audio": "assets/audio/fr/stop_06.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "Catedral de San Juan Bautista",
+          "subtitle": "Gotische Gewölbe und blaue Pflastersteine",
+          "audio": "assets/audio/de/stop_06.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "Catedral de San Juan Bautista",
+          "subtitle": "Abóbadas góticas e adoquines azuis",
+          "audio": "assets/audio/pt/stop_06.mp3",
+          "transcript": ""
+        }
+      }
+    },
+    {
+      "id": "stop_07",
+      "order": 7,
+      "coordinates": [
+        -66.1206,
+        18.4648
+      ],
+      "trigger_radius_m": 22,
+      "illustration": "assets/illustrations/stop_07.webp",
+      "duration_sec": 125,
+      "content": {
+        "en": {
+          "title": "Puerta de San Juan",
+          "subtitle": "The Last Standing Sea Gate",
+          "audio": "assets/audio/en/stop_07.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "Puerta de San Juan",
+          "subtitle": "La última puerta del mar en pie",
+          "audio": "assets/audio/es/stop_07.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "Puerta de San Juan",
+          "subtitle": "La dernière porte maritime debout",
+          "audio": "assets/audio/fr/stop_07.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "Puerta de San Juan",
+          "subtitle": "Das letzte erhaltene Seetor",
+          "audio": "assets/audio/de/stop_07.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "Puerta de San Juan",
+          "subtitle": "A última porta do mar de pé",
+          "audio": "assets/audio/pt/stop_07.mp3",
+          "transcript": ""
+        }
+      }
+    },
+    {
+      "id": "stop_08",
+      "order": 8,
+      "coordinates": [
+        -66.1196,
+        18.4628
+      ],
+      "trigger_radius_m": 28,
+      "illustration": "assets/illustrations/stop_08.webp",
+      "duration_sec": 140,
+      "content": {
+        "en": {
+          "title": "Paseo de la Princesa",
+          "subtitle": "Bayfront Promenade & Raíces Fountain",
+          "audio": "assets/audio/en/stop_08.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "Paseo de la Princesa",
+          "subtitle": "Paseo frente a la bahía y Fuente Raíces",
+          "audio": "assets/audio/es/stop_08.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "Paseo de la Princesa",
+          "subtitle": "Promenade sur la baie et fontaine Raíces",
+          "audio": "assets/audio/fr/stop_08.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "Paseo de la Princesa",
+          "subtitle": "Promenade an der Bucht und Raíces-Brunnen",
+          "audio": "assets/audio/de/stop_08.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "Paseo de la Princesa",
+          "subtitle": "Calçadão da baía e Fonte Raíces",
+          "audio": "assets/audio/pt/stop_08.mp3",
+          "transcript": ""
+        }
+      }
+    },
+    {
+      "id": "stop_09",
+      "order": 9,
+      "coordinates": [
+        -66.1165,
+        18.4649
+      ],
+      "trigger_radius_m": 22,
+      "illustration": "assets/illustrations/stop_09.webp",
+      "duration_sec": 135,
+      "content": {
+        "en": {
+          "title": "Plaza de Armas",
+          "subtitle": "Civic Heart of Old San Juan",
+          "audio": "assets/audio/en/stop_09.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "Plaza de Armas",
+          "subtitle": "Corazón cívico del Viejo San Juan",
+          "audio": "assets/audio/es/stop_09.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "Plaza de Armas",
+          "subtitle": "Cœur civique du vieux San Juan",
+          "audio": "assets/audio/fr/stop_09.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "Plaza de Armas",
+          "subtitle": "Bürgerliches Herz von Alt-San Juan",
+          "audio": "assets/audio/de/stop_09.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "Plaza de Armas",
+          "subtitle": "Coração cívico da Velha San Juan",
+          "audio": "assets/audio/pt/stop_09.mp3",
+          "transcript": ""
+        }
+      }
+    },
+    {
+      "id": "stop_10",
+      "order": 10,
+      "coordinates": [
+        -66.1197,
+        18.4638
+      ],
+      "trigger_radius_m": 22,
+      "illustration": "assets/illustrations/stop_10.webp",
+      "duration_sec": 150,
+      "content": {
+        "en": {
+          "title": "La Fortaleza",
+          "subtitle": "Oldest Executive Mansion in the Americas",
+          "audio": "assets/audio/en/stop_10.mp3",
+          "transcript": ""
+        },
+        "es": {
+          "title": "La Fortaleza",
+          "subtitle": "La mansión ejecutiva más antigua de las Américas",
+          "audio": "assets/audio/es/stop_10.mp3",
+          "transcript": ""
+        },
+        "fr": {
+          "title": "La Fortaleza",
+          "subtitle": "Plus ancienne résidence exécutive des Amériques",
+          "audio": "assets/audio/fr/stop_10.mp3",
+          "transcript": ""
+        },
+        "de": {
+          "title": "La Fortaleza",
+          "subtitle": "Älteste Regierungsresidenz Amerikas",
+          "audio": "assets/audio/de/stop_10.mp3",
+          "transcript": ""
+        },
+        "pt": {
+          "title": "La Fortaleza",
+          "subtitle": "Mansão executiva mais antiga das Américas",
+          "audio": "assets/audio/pt/stop_10.mp3",
+          "transcript": ""
+        }
+      }
+    }
+  ]
+}

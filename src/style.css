@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { margin: 0; padding: 0; height: 100%; overscroll-behavior: none; }
+#map { position: fixed; inset: 0; }
+.maplibregl-ctrl-attrib { font-size: 10px; }
+.stop-marker {
+  width: 30px; height: 30px; border-radius: 9999px;
+  background: #1A1A1A; color: #F0EDE6; border: 2px solid #F0EDE6;
+  font: 700 13px Inter, Helvetica, Arial, sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+.stop-marker.visited { background: #3A5A40; }
+.stop-marker.active { background: #B85C38; transform: scale(1.2); }
+.user-dot {
+  width: 18px; height: 18px; border-radius: 9999px;
+  background: #B85C38; border: 3px solid #F0EDE6;
+  box-shadow: 0 0 0 2px rgba(26,26,26,.35), 0 1px 4px rgba(0,0,0,.4);
+}
