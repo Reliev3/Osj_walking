@@ -1,5 +1,10 @@
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+// MapLibre v6 loads its tile worker from a separate file
+// (maplibre-gl-worker.mjs) that Vite does not emit by default — without this
+// the worker request hits the SPA fallback (HTML) and no tiles ever render.
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 import { Protocol } from 'pmtiles';
 import { registerSW } from 'virtual:pwa-register';
 import './style.css';
@@ -259,6 +264,16 @@ async function init() {
 
   const protocol = new Protocol();
   maplibregl.addProtocol('pmtiles', protocol.tile);
+
+  // Populate the runtime map cache with the full PMTiles archive so the
+  // service worker can slice Range requests from cache when offline.
+  // (Range requests alone would only ever cache 206 partial responses.)
+  if ('caches' in window) {
+    caches.open('osj-map-v1').then(async (cache) => {
+      const url = new URL(tour.map.pmtilesUrl, location.href).href;
+      if (!(await cache.match(url))) await cache.add(url);
+    }).catch(() => { /* online range reads still work */ });
+  }
 
   // Rewrite PMTiles source to an absolute URL so it works under any base path
   // (Netlify root or GitHub Pages /Osj_walking/ subpath).

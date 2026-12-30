@@ -20,7 +20,11 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['data/tour.json', 'data/route.geojson', 'map/style.json', 'map/osj.pmtiles'],
+      // NOTE: map/osj.pmtiles is deliberately NOT precached. Workbox precache
+      // returns the full 200 response ignoring Range headers, which breaks
+      // PMTiles byte-range reads. It lives in a runtime cache with
+      // rangeRequests instead (populated explicitly in src/main.js).
+      includeAssets: ['data/tour.json', 'data/route.geojson', 'map/style.json'],
       manifest: {
         name: 'Old San Juan Walking Tour',
         short_name: 'OSJ Tour',
@@ -35,9 +39,21 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,webp,png,json,pmtiles,geojson}'],
+        globPatterns: ['**/*.{js,mjs,css,html,webp,png,json,geojson}'],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         runtimeCaching: [
+          {
+            // PMTiles archive: full file cached once, Range requests sliced
+            // from cache by the range-requests plugin (offline byte serving).
+            urlPattern: /\.pmtiles$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'osj-map-v1',
+              expiration: { maxEntries: 4 },
+              cacheableResponse: { statuses: [0, 200] },
+              rangeRequests: true,
+            },
+          },
           ...audioRuntimeCaches,
           {
             // Map label glyphs/sprites (Protomaps assets) — cached after first load
