@@ -103,3 +103,5 @@ and audio paths are relative), so both the Netlify root and the Pages
 2. **On-site coordinate verification**: stop coordinates are desk estimates; verify
    standing points, sightlines, shade, and tune trigger radii for urban-canyon drift.
 3. **Monetization (v1.1)**: Stripe Payment Link + unlock code — deferred.
+
+<!-- deploy trigger 2026-12-30 -->
