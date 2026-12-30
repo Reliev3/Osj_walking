@@ -1,7 +1,7 @@
 # Old San Juan Walking Tour (PWA MVP)
 
 Mobile-first, offline-capable, self-guided GPS + audio walking tour of Old San Juan:
-10-stop classic loop (~2.4 km / 1.5 mi, ~90 min), narration in EN/ES/FR/DE/PT.
+10-stop classic route (~4.65 km / 2.9 mi street-snapped walking route, ~90 min with stops), narration in EN/ES/FR/DE/PT.
 Static Vite PWA — no backend, no live TTS/image APIs on the client.
 
 ## Quick start
@@ -29,8 +29,13 @@ npm run preview
 - **Offline**: Workbox precaches app shell, `tour.json`, `route.geojson`, `style.json`,
   `osj.pmtiles`, illustrations and icons (~2.3 MB). Cache status pill shows
   "Offline ready — X MB cached". Missing MP3/illustration assets degrade gracefully.
-- **Mock GPS**: append `?dev=1` — slider + play/pause walks the route, tap map to
-  drop the mock position. Use this to test geofence entry/visited states indoors.
+- **Route**: street-snapped walking route 1→10 (open route, ends at La Fortaleza;
+  not a closed loop), 4,650 m, OSRM foot profile via routing.openstreetmap.de
+  (FOSSGIS) on OSM data, retrieved 2026-12-30. Note the real routed distance is
+  ~4.65 km, not the 2.4 km straight-line estimate used in early drafts.
+- **Mock GPS**: append `?dev=1` — slider + play/pause walks the route (arc-length
+  interpolation over the snapped geometry), tap map to drop the mock position.
+  Use this to test geofence entry/visited states indoors.
 
 ## Refreshing the map extract
 
@@ -46,7 +51,7 @@ pmtiles extract https://build.protomaps.com/YYYYMMDD.pmtiles public/map/osj.pmti
 
 | Asset | Spec |
 |---|---|
-| Illustrations | `public/assets/illustrations/stop_XX.webp`, 800×600, <120 KB. Swiss/architectural print, palette `#F0EDE6 / #1A1A1A / #B85C38 / #3A5A40 / #D8D3C8`. Current files are **PIL-generated placeholders** (`npm run placeholders`) — replace with img2img from own street-level photos (not raw Street View, for commercial ToS). |
+| Illustrations | `public/assets/illustrations/stop_XX.webp`, 800×600, <120 KB. Swiss/architectural print, palette `#F0EDE6 / #1A1A1A / #B85C38 / #3A5A40 / #D8D3C8`. Generated 2026-12-30 in the locked Swiss/architectural style, visually inspected (no text/tourists/watermark), 800×600 WebP <120 KB each. |
 | Narration | `public/assets/audio/{en,es,fr,de,pt}/stop_XX.mp3`, -16 LUFS, 44.1 kHz, 96–128 kbps. 2–3 min/stop (~250–375 words), written for the ear with orientation cues. **EN generated 2026-12-30** with Muse built-in TTS, voice Helio (`avocado_v2:MAI_03`, masculine American, gentle/friendly), loudnorm to -16 LUFS target (measured -16.3 to -16.7 LUFS, true peak ≤ -1.39 dBTP), mono 44.1 kHz 112 kbps, ~20 min total. ES/FR/DE/PT scripts done, narration deferred. Regenerate EN with `python3 scripts/narrate_en.py`. `duration_sec` in tour.json = actual EN duration. |
 | Scripts | Fill `transcript` per language in `public/data/tour.json`. Never translate literally: *garitas, adoquines, El Morro, La Fortaleza, San Cristóbal, Calle del Cristo, Calle Norzagaray, Ballajá, Paseo de la Princesa, Puerta de San Juan*. |
 | Cache busting | Bump `contentVersion` for data changes; bump per-language `audioVersion` in `tour.json` **and** `AUDIO_VERSIONS` in `vite.config.js` when MP3s are regenerated. |
@@ -65,12 +70,20 @@ GIT_SSH_COMMAND="ssh -i ~/.ssh/osj_walking_deploy -o IdentitiesOnly=yes" git pus
 
 HTTPS is required (Geolocation + Service Workers).
 
-**Netlify**: connect repo, build command `npm run build`, publish directory `dist`.
-Or drag-and-drop `dist/` into Netlify Drop for a quick test URL.
+**Netlify** (`netlify.toml` in repo root — build `npm run build`, publish `dist`,
+SPA fallback, `sw.js` no-cache, audio immutable):
+1. app.netlify.com → Add new site → Import an existing project → GitHub → `Reliev3/Osj_walking`.
+2. Netlify reads `netlify.toml`; just confirm and Deploy. Every push to `main` redeploys.
+3. Quick test without connecting: drag-and-drop `dist/` into Netlify Drop.
 
-**GitHub Pages**: Settings → Pages → deploy from branch, or use an Actions workflow
-running `npm ci && npm run build` and publishing `dist/`. All asset paths are
-relative (`base: './'`), so the `/Osj_walking/` subpath works.
+**GitHub Pages** (`.github/workflows/deploy.yml` in repo — builds and deploys on
+every push to `main`):
+1. Repo Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Push to `main` (or Actions tab → "Deploy to GitHub Pages" → Run workflow).
+3. Site appears at `https://reliev3.github.io/Osj_walking/`.
+All asset paths are relative (`base: './'` in `vite.config.js`; tour.json, PMTiles
+and audio paths are relative), so both the Netlify root and the Pages
+`/Osj_walking/` subpath work with the same build.
 
 ## Field-test checklist (Old San Juan, on foot)
 
@@ -87,9 +100,6 @@ relative (`base: './'`), so the `/Osj_walking/` subpath works.
 ## Known TODOs
 
 1. **Narration ES/FR/DE/PT**: scripts/transcripts done for all 5 languages; EN MP3s generated. Generate remaining languages (same voice family if possible) when scope expands.
-2. **Real illustrations**: replace placeholders via img2img style prompt (see asset specs).
-3. **Street-snapped route**: `route.geojson` is straight stop-to-stop segments; snap to
-   walkable streets (OSM routing) before public launch. Mock-GPS walks the same segments.
-4. **On-site coordinate verification**: stop coordinates are desk estimates; verify
+2. **On-site coordinate verification**: stop coordinates are desk estimates; verify
    standing points, sightlines, shade, and tune trigger radii for urban-canyon drift.
-5. **Monetization (v1.1)**: Stripe Payment Link + unlock code — deferred.
+3. **Monetization (v1.1)**: Stripe Payment Link + unlock code — deferred.

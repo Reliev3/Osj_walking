@@ -204,7 +204,7 @@ function initDevHarness() {
     $('dev-play').textContent = playing ? '⏸ Pause' : '▶ Walk';
     if (playing) {
       timer = setInterval(() => {
-        slider.value = Math.min(1000, +slider.value + 4); // ~1.4 m/s at 2.4 km
+        slider.value = Math.min(1000, +slider.value + 1); // ~4.7 m/s dev pace at 4.65 km route
         apply();
         if (+slider.value >= 1000) $('dev-play').click();
       }, 1000);
