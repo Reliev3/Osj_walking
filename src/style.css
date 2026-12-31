@@ -13,7 +13,9 @@ html, body { margin: 0; padding: 0; height: 100%; overscroll-behavior: none; }
   cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.35);
 }
 .stop-marker.visited { background: #3A5A40; }
-.stop-marker.active { background: #B85C38; transform: scale(1.2); }
+/* No transform here: MapLibre positions markers via transform translate;
+   overriding it displaces the marker from its geofence center. */
+.stop-marker.active { background: #B85C38; box-shadow: 0 0 0 4px rgba(184,92,56,.45), 0 1px 4px rgba(0,0,0,.35); }
 .user-marker { position: absolute; width: 48px; height: 48px; pointer-events: none; }
 .user-heading {
   position: absolute; left: 50%; top: 50%; width: 44px; height: 44px;
@@ -49,4 +51,7 @@ body.sheet-open #gps-status { display: none !important; }
   content: '🔒'; position: absolute; top: -8px; right: -8px;
   font-size: 11px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4));
 }
-.stop-marker { position: relative; }
+/* Must stay absolute (MapLibre marker positioning); relative puts markers
+   in document flow and offsets them from their circle centers. Badges
+   (::after) still anchor to it. */
+.stop-marker { position: absolute; }

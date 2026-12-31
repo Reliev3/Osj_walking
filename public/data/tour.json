@@ -13,8 +13,8 @@
       18.474
     ],
     "initialCenter": [
-      -66.1128,
-      18.4663
+      -66.1121,
+      18.4661
     ],
     "initialZoom": 16
   },
@@ -45,10 +45,10 @@
       "id": "stop_01",
       "order": 1,
       "coordinates": [
-        -66.1128,
-        18.4663
+        -66.1121,
+        18.4661
       ],
-      "trigger_radius_m": 25,
+      "trigger_radius_m": 30,
       "illustration": "assets/illustrations/stop_01.webp",
       "duration_sec": 129,
       "content": {

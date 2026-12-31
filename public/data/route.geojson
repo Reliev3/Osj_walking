@@ -14,8 +14,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -66.112812,
-            18.466356
+            -66.1121,
+            18.4661
           ],
           [
             -66.11242,
@@ -1078,13 +1078,13 @@
         "featureType": "stop",
         "id": "stop_01",
         "order": 1,
-        "trigger_radius_m": 25
+        "trigger_radius_m": 30
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -66.1128,
-          18.4663
+          -66.1121,
+          18.4661
         ]
       }
     },
