@@ -88,10 +88,10 @@
       "id": "stop_02",
       "order": 2,
       "coordinates": [
-        -66.1112,
-        18.4675
+        -66.1113,
+        18.4669
       ],
-      "trigger_radius_m": 30,
+      "trigger_radius_m": 35,
       "illustration": "assets/illustrations/stop_02.webp",
       "duration_sec": 114,
       "content": {
@@ -131,8 +131,8 @@
       "id": "stop_03",
       "order": 3,
       "coordinates": [
-        -66.1165,
-        18.4682
+        -66.1163,
+        18.4679
       ],
       "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_03.webp",
@@ -174,8 +174,8 @@
       "id": "stop_04",
       "order": 4,
       "coordinates": [
-        -66.1235,
-        18.4709
+        -66.1233,
+        18.4707
       ],
       "trigger_radius_m": 35,
       "illustration": "assets/illustrations/stop_04.webp",
@@ -217,10 +217,10 @@
       "id": "stop_05",
       "order": 5,
       "coordinates": [
-        -66.1201,
-        18.4679
+        -66.12,
+        18.4676
       ],
-      "trigger_radius_m": 25,
+      "trigger_radius_m": 30,
       "illustration": "assets/illustrations/stop_05.webp",
       "duration_sec": 114,
       "content": {
@@ -260,10 +260,10 @@
       "id": "stop_06",
       "order": 6,
       "coordinates": [
-        -66.119,
-        18.4659
+        -66.1178,
+        18.4657
       ],
-      "trigger_radius_m": 20,
+      "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_06.webp",
       "duration_sec": 125,
       "content": {
@@ -303,10 +303,10 @@
       "id": "stop_07",
       "order": 7,
       "coordinates": [
-        -66.1206,
-        18.4648
+        -66.1195,
+        18.4652
       ],
-      "trigger_radius_m": 22,
+      "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_07.webp",
       "duration_sec": 107,
       "content": {
@@ -347,9 +347,9 @@
       "order": 8,
       "coordinates": [
         -66.1196,
-        18.4628
+        18.4642
       ],
-      "trigger_radius_m": 28,
+      "trigger_radius_m": 30,
       "illustration": "assets/illustrations/stop_08.webp",
       "duration_sec": 120,
       "content": {
@@ -389,10 +389,10 @@
       "id": "stop_09",
       "order": 9,
       "coordinates": [
-        -66.1165,
-        18.4649
+        -66.1167,
+        18.4653
       ],
-      "trigger_radius_m": 22,
+      "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_09.webp",
       "duration_sec": 117,
       "content": {
@@ -432,10 +432,10 @@
       "id": "stop_10",
       "order": 10,
       "coordinates": [
-        -66.1197,
-        18.4638
+        -66.1193,
+        18.464
       ],
-      "trigger_radius_m": 22,
+      "trigger_radius_m": 25,
       "illustration": "assets/illustrations/stop_10.webp",
       "duration_sec": 128,
       "content": {
