@@ -47,6 +47,9 @@ async function redeemCode(code) {
   return false;
 }
 let currentPos = null, onlineBasemap = false, offlineStyle = null, tileErrors = 0, directionsGeoJSON = null;
+// Live-location UX state
+let followMe = true, displayedPos = null, lastAccuracyM = null, lastHeading = null;
+let posAnim = null; // {from, to, start} rAF glide between GPS fixes
 let visited = store.visited;
 const markers = new Map();
 
@@ -172,6 +175,7 @@ $('stop-next').addEventListener('click', () => stepStop(1));
 
 // ---------- Markers ----------
 function refreshMarkers() {
+  updateGeofenceData();
   for (const stop of tour.stops) {
     const el = markers.get(stop.id)?.getElement();
     if (!el) continue;
@@ -181,16 +185,108 @@ function refreshMarkers() {
   }
 }
 
+
+// ---------- Live location: circles, follow-me, smooth dot ----------
+// GeoJSON polygon approximating a circle of radiusM around [lng,lat].
+function circlePolygon(center, radiusM, steps = 64) {
+  const coords = [];
+  const latRad = (center[1] * Math.PI) / 180;
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * 2 * Math.PI;
+    const dLat = (radiusM * Math.cos(a)) / 111320;
+    const dLng = (radiusM * Math.sin(a)) / (111320 * Math.cos(latRad));
+    coords.push([center[0] + dLng, center[1] + dLat]);
+  }
+  return { type: 'Polygon', coordinates: [coords] };
+}
+function accuracyGeoJSON() {
+  if (!displayedPos || !lastAccuracyM) return { type: 'FeatureCollection', features: [] };
+  return { type: 'Feature', properties: {},
+    geometry: circlePolygon(displayedPos, Math.max(lastAccuracyM, 4)) };
+}
+function geofenceGeoJSON() {
+  if (!tour) return { type: 'FeatureCollection', features: [] };
+  return { type: 'FeatureCollection', features: tour.stops.map((stop) => ({
+    type: 'Feature',
+    properties: { state: isLocked(stop) ? 'locked' : visited.has(stop.id) ? 'visited' : 'pending' },
+    geometry: circlePolygon(stop.coordinates, stop.trigger_radius_m),
+  })) };
+}
+function updateGeofenceData() {
+  if (!map) return;
+  if (map.isStyleLoaded() && map.getSource('geofences'))
+    map.getSource('geofences').setData(geofenceGeoJSON());
+  else map.once('idle', updateGeofenceData); // style still loading/swapping
+}
+function updateAccuracyData() {
+  if (!map) return;
+  if (map.isStyleLoaded() && map.getSource('accuracy'))
+    map.getSource('accuracy').setData(accuracyGeoJSON());
+  else map.once('idle', updateAccuracyData);
+}
+function setFollow(on, { recenter = false } = {}) {
+  followMe = on;
+  const btn = $('follow-btn');
+  btn.classList.toggle('off', !on);
+  btn.setAttribute('aria-pressed', String(on));
+  if (on && recenter && currentPos && map)
+    map.easeTo({ center: currentPos, duration: 700 });
+}
+$('follow-btn').addEventListener('click', () => setFollow(!followMe, { recenter: true }));
+
+// Glide the dot (and accuracy circle) between fixes instead of jumping.
+function glideTo(target) {
+  if (!displayedPos) {
+    displayedPos = target;
+    userMarker?.setLngLat(target);
+    updateAccuracyData();
+    return;
+  }
+  const from = displayedPos;
+  const start = performance.now();
+  const DURATION = 800;
+  if (posAnim) cancelAnimationFrame(posAnim);
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / DURATION);
+    const e = 1 - (1 - t) ** 3; // ease-out cubic
+    displayedPos = [from[0] + (target[0] - from[0]) * e,
+                    from[1] + (target[1] - from[1]) * e];
+    userMarker?.setLngLat(displayedPos);
+    updateAccuracyData();
+    posAnim = t < 1 ? requestAnimationFrame(step) : null;
+  };
+  posAnim = requestAnimationFrame(step);
+}
+function bearingDeg(a, b) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const y = Math.sin(toRad(b[0] - a[0])) * Math.cos(toRad(b[1]));
+  const x = Math.cos(toRad(a[1])) * Math.sin(toRad(b[1])) -
+    Math.sin(toRad(a[1])) * Math.cos(toRad(b[1])) * Math.cos(toRad(b[0] - a[0]));
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
 // ---------- Geofencing ----------
 let insideStopId = null; // hysteresis: must exit before re-trigger
-function onPosition(lngLat, accuracyM) {
+function onPosition(lngLat, accuracyM, heading = null) {
   currentPos = lngLat;
+  if (accuracyM) lastAccuracyM = accuracyM;
+  if (heading != null && Number.isFinite(heading)) lastHeading = heading;
   $('directions-btn').classList.remove('hidden');
   if (!userMarker) {
     const el = document.createElement('div');
-    el.className = 'user-dot';
+    el.className = 'user-marker';
+    el.innerHTML = '<div class="user-heading"></div><div class="user-dot"></div>';
     userMarker = new maplibregl.Marker({ element: el }).setLngLat(lngLat).addTo(map);
-  } else userMarker.setLngLat(lngLat);
+  }
+  glideTo(lngLat);
+  const cone = userMarker.getElement().querySelector('.user-heading');
+  if (cone) {
+    cone.classList.toggle('on', lastHeading != null);
+    if (lastHeading != null) cone.style.transform = `rotate(${lastHeading}deg)`;
+  }
+  // Follow-me: keep user centered (not while reading a stop sheet).
+  if (followMe && !activeStop && map)
+    map.easeTo({ center: lngLat, duration: 800 });
 
   const gps = $('gps-status');
   gps.classList.remove('hidden');
@@ -222,7 +318,8 @@ function startGeolocation() {
     return;
   }
   navigator.geolocation.watchPosition(
-    (p) => onPosition([p.coords.longitude, p.coords.latitude], p.coords.accuracy),
+    (p) => onPosition([p.coords.longitude, p.coords.latitude], p.coords.accuracy,
+      p.coords.heading != null && p.coords.heading >= 0 ? p.coords.heading : null),
     () => {
       $('gps-status').textContent = 'GPS blocked — tap a stop to listen';
       $('gps-status').classList.remove('hidden');
@@ -273,6 +370,7 @@ async function showDirections() {
     const coords = r.geometry.coordinates;
     const bounds = coords.reduce((b, c) => b.extend(c),
       new maplibregl.LngLatBounds(coords[0], coords[0]));
+    setFollow(false);
     map.fitBounds(bounds, { padding: 60, maxZoom: 17 });
   } catch {
     info.textContent = 'Directions unavailable — follow the dashed route';
@@ -291,10 +389,11 @@ function initDevHarness() {
   const apply = () => {
     const t = slider.value / 1000;
     const { lngLat, atM, totalM } = pointAlongLine(routeCoords, t);
+    const prev = mockPos;
     mockPos = lngLat;
     $('dev-readout').textContent =
       `${lngLat[1].toFixed(6)}, ${lngLat[0].toFixed(6)} · ${Math.round(atM)}/${Math.round(totalM)} m`;
-    onPosition(lngLat, 5);
+    onPosition(lngLat, 12, prev && distanceM(prev, lngLat) > 0.5 ? bearingDeg(prev, lngLat) : null);
   };
   slider.addEventListener('input', apply);
   $('dev-play').addEventListener('click', () => {
@@ -310,9 +409,10 @@ function initDevHarness() {
   });
   $('dev-reset').addEventListener('click', () => { slider.value = 0; apply(); });
   map.on('click', (e) => {
+    const prev = mockPos;
     mockPos = [e.lngLat.lng, e.lngLat.lat];
     $('dev-readout').textContent = `${e.lngLat.lat.toFixed(6)}, ${e.lngLat.lng.toFixed(6)} · manual`;
-    onPosition(mockPos, 5);
+    onPosition(mockPos, 12, prev ? bearingDeg(prev, mockPos) : null);
   });
   apply();
 }
@@ -321,6 +421,38 @@ function initDevHarness() {
 // Route + directions overlays; re-added after any basemap style swap.
 function addOverlays() {
   if (!map || !map.isStyleLoaded()) return;
+  // Stop trigger-radius (geofence) circles: ceiba pending, faded visited,
+  // grey locked. Re-added after style swaps like every overlay here.
+  if (!map.getSource('geofences')) {
+    map.addSource('geofences', { type: 'geojson', data: geofenceGeoJSON() });
+    map.addLayer({
+      id: 'geofence-fill', type: 'fill', source: 'geofences',
+      paint: {
+        'fill-color': ['match', ['get', 'state'], 'locked', '#8A8578', '#3A5A40'],
+        'fill-opacity': ['match', ['get', 'state'], 'pending', 0.16, 'visited', 0.07, 0.10],
+      },
+    });
+    map.addLayer({
+      id: 'geofence-line', type: 'line', source: 'geofences',
+      paint: {
+        'line-color': ['match', ['get', 'state'], 'locked', '#8A8578', '#3A5A40'],
+        'line-opacity': ['match', ['get', 'state'], 'pending', 0.85, 'visited', 0.4, 0.6],
+        'line-width': 1.8, 'line-dasharray': [2, 1.4],
+      },
+    });
+  } else updateGeofenceData();
+  // GPS accuracy circle around the user dot.
+  if (!map.getSource('accuracy')) {
+    map.addSource('accuracy', { type: 'geojson', data: accuracyGeoJSON() });
+    map.addLayer({
+      id: 'accuracy-fill', type: 'fill', source: 'accuracy',
+      paint: { 'fill-color': '#B85C38', 'fill-opacity': 0.14 },
+    });
+    map.addLayer({
+      id: 'accuracy-line', type: 'line', source: 'accuracy',
+      paint: { 'line-color': '#B85C38', 'line-opacity': 0.55, 'line-width': 1.4 },
+    });
+  } else updateAccuracyData();
   if (!map.getSource('route')) {
     map.addSource('route', { type: 'geojson', data: 'data/route.geojson' });
     map.addLayer({
@@ -441,6 +573,10 @@ async function init() {
     attributionControl: { compact: true },
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  // Manual pan/zoom takes over from follow-me (programmatic easeTo has
+  // no originalEvent, so it never disables follow).
+  for (const ev of ['dragstart', 'zoomstart', 'rotatestart', 'pitchstart'])
+    map.on(ev, (e) => { if (e.originalEvent && followMe) setFollow(false); });
 
   // Fall back to PMTiles if the online source keeps failing.
   map.on('error', (e) => {
@@ -472,7 +608,7 @@ async function init() {
     unlockAudio();
     $('start-overlay').classList.add('hidden');
     startGeolocation();
-    if (DEV && mockPos) onPosition(mockPos, 5);
+    if (DEV && mockPos) onPosition(mockPos, 12);
   });
 
   reportCacheSize();

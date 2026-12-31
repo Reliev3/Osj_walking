@@ -14,11 +14,23 @@ html, body { margin: 0; padding: 0; height: 100%; overscroll-behavior: none; }
 }
 .stop-marker.visited { background: #3A5A40; }
 .stop-marker.active { background: #B85C38; transform: scale(1.2); }
+.user-marker { position: absolute; width: 48px; height: 48px; pointer-events: none; }
+.user-heading {
+  position: absolute; left: 50%; top: 50%; width: 44px; height: 44px;
+  margin: -22px 0 0 -22px; opacity: 0; transition: opacity .3s;
+  background: conic-gradient(from -24deg at 50% 50%, rgba(184,92,56,.55) 0deg, rgba(184,92,56,0) 48deg, transparent 48deg);
+  border-radius: 9999px;
+  -webkit-mask-image: radial-gradient(circle, transparent 0 8px, black 9px);
+  mask-image: radial-gradient(circle, transparent 0 8px, black 9px);
+}
+.user-heading.on { opacity: 1; }
 .user-dot {
-  width: 18px; height: 18px; border-radius: 9999px;
-  background: #B85C38; border: 3px solid #F0EDE6;
+  position: absolute; left: 50%; top: 50%; width: 18px; height: 18px;
+  margin: -9px 0 0 -9px; border-radius: 9999px;
+  background: #B85C38; border: 3px solid #F0EDE6; box-sizing: border-box;
   box-shadow: 0 0 0 2px rgba(26,26,26,.35), 0 1px 4px rgba(0,0,0,.4);
 }
+#follow-btn.off { background: #F0EDE6; color: #1A1A1A; border: 1px solid #D8D3C8; }
 
 .stop-marker.locked { background: #8A8578; }
 .stop-marker.locked::after {

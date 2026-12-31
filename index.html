@@ -29,6 +29,9 @@
     <!-- Directions HUD -->
     <div class="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2">
       <div id="directions-info" class="bg-ceiba text-white rounded-full px-3 py-1.5 text-xs font-medium shadow hidden"></div>
+      <button id="follow-btn" aria-label="Follow my location" aria-pressed="true" title="Follow my location" class="bg-terracotta text-white rounded-full w-11 h-11 shadow flex items-center justify-center active:scale-95 transition">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      </button>
       <button id="directions-btn" class="bg-ceiba text-white rounded-full px-4 py-2.5 text-sm font-semibold shadow min-h-[44px] active:scale-95 transition hidden">Directions to next stop</button>
     </div>
 
