@@ -23,8 +23,8 @@ const store = {
 let tour, routeCoords, map, lang, activeStop = null, userMarker = null, mockPos = null;
 let unlocked = localStorage.getItem('osj-unlocked') === '1';
 const isLocked = (stop) => stop.order > FREE_STOPS && !unlocked;
-async function redeemCode(code) {
-  const status = $('unlock-status');
+async function redeemCode(code, statusEl) {
+  const status = statusEl || $('unlock-status');
   if (status) status.textContent = 'Checking…';
   try {
     const res = await fetch(VERIFY_ENDPOINT, {
@@ -35,7 +35,7 @@ async function redeemCode(code) {
     if (res.ok && data.ok) {
       unlocked = true;
       localStorage.setItem('osj-unlocked', '1');
-      refreshMarkers();
+      refreshMarkers(); renderOverlay();
       if (status) status.textContent = '✓ Unlocked — enjoy the full tour!';
       if (activeStop) openStop(activeStop);
       return true;
@@ -334,7 +334,7 @@ function startGeolocation() {
 // Stream audio on demand; quietly background-cache only the NEXT stop
 // (runtime CacheFirst keeps played files available offline).
 function preloadNextAudio(stop) {
-  if (!navigator.onLine || lang !== 'en') return;
+  if (!navigator.onLine || lang !== 'en' || isLocked(stop)) return;
   const sorted = [...tour.stops].sort((a, b) => a.order - b.order);
   const next = sorted[sorted.findIndex((x) => x.id === stop.id) + 1];
   if (next) fetch(next.content.en.audio).catch(() => {});
@@ -499,12 +499,55 @@ function fallbackToOfflineBasemap() {
   $('offline-banner').classList.remove('hidden');
 }
 
+// ---------- Landing overlay (sells before purchase) ----------
+function renderOverlay() {
+  if (!tour) return;
+  const price = $('overlay-price');
+  if (price) price.textContent = unlocked ? '✓ Full tour unlocked' : `Unlock the full tour — ${PRICE_LABEL}`;
+  const buy = $('overlay-buy');
+  if (buy) {
+    if (PAYMENT_LINK_URL && !unlocked) {
+      buy.href = PAYMENT_LINK_URL;
+      buy.textContent = `Unlock full tour — ${PRICE_LABEL}`;
+      buy.classList.remove('hidden'); buy.classList.add('inline-block');
+    } else { buy.classList.add('hidden'); buy.classList.remove('inline-block'); }
+  }
+  const unlockBox = $('overlay-unlock');
+  if (unlockBox) unlockBox.classList.toggle('hidden', unlocked);
+  const btn = $('start-tour-btn');
+  if (btn) btn.textContent = unlocked ? 'Start Walking Tour' : 'Preview the Route';
+  const list = $('overlay-stops');
+  if (list) {
+    list.innerHTML = '';
+    for (const stop of [...tour.stops].sort((a, b) => a.order - b.order)) {
+      const c = contentFor(stop);
+      const li = document.createElement('li');
+      li.className = 'flex gap-3 items-center bg-white/60 border border-niebla rounded-xl p-2';
+      const img = document.createElement('img');
+      img.src = stop.illustration; img.alt = c.title;
+      img.className = 'w-16 h-12 object-cover rounded-lg shrink-0';
+      const div = document.createElement('div');
+      const t = document.createElement('p');
+      t.className = 'font-semibold text-sm leading-tight';
+      t.textContent = `${stop.order}. ${c.title} ${isLocked(stop) ? '🔒' : ''}`;
+      const sub = document.createElement('p');
+      sub.className = 'font-serif italic text-xs text-neutral-600';
+      sub.textContent = c.subtitle || '';
+      div.append(t, sub); li.append(img, div); list.appendChild(li);
+    }
+  }
+}
+
 // ---------- Init ----------
 async function init() {
   updateOnlineBanner();
   $('unlock-redeem').addEventListener('click', () => {
     const code = $('unlock-code').value.trim();
     if (code) redeemCode(code);
+  });
+  $('overlay-redeem').addEventListener('click', () => {
+    const code = $('overlay-code').value.trim();
+    if (code) redeemCode(code, $('overlay-unlock-status'));
   });
   // Magic link: ?unlock=CODE (payment success redirect). Strip from URL.
   const params = new URLSearchParams(location.search);
@@ -522,6 +565,7 @@ async function init() {
   const route = await routeRes.json();
   routeCoords = route.features.find((f) => f.properties.featureType === 'route').geometry.coordinates;
   lang = store.lang && tour.languages[store.lang] ? store.lang : tour.defaultLanguage;
+  renderOverlay();
 
   // Language selector
   const sel = $('lang-selector');
@@ -537,6 +581,7 @@ async function init() {
       for (const x of sel.children)
         x.className = 'px-4 py-2.5 rounded-full border font-medium min-h-[44px] transition ' +
           (x.dataset.lang === lang ? 'bg-ink text-paper border-ink' : 'border-niebla bg-white/60');
+      renderOverlay();
       if (activeStop) openStop(activeStop);
     });
     sel.appendChild(b);

@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#F0EDE6" />
-    <title>Old San Juan Walking Tour</title>
+    <title>Old San Juan Walking Tour — 10-Stop GPS Audio Guide</title>
+    <meta name="description" content="Self-guided Old San Juan walking tour: 10 stops, GPS-triggered narration, illustrations and transcripts in 5 languages. ~4.7 km, ~90 minutes. Unlock the full tour for $9." />
   </head>
   <body class="bg-paper text-ink overflow-hidden select-none font-sans">
     <div id="map" class="w-screen h-[100dvh]"></div>
@@ -14,16 +15,29 @@
     <div id="offline-banner" class="fixed top-3 right-3 z-40 bg-ink text-paper rounded-full px-3 py-1.5 text-xs font-medium shadow hidden">Offline — cached tour</div>
 
     <!-- Start Overlay (iOS Audio Unlock Target) -->
-    <div id="start-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-paper/95 p-6 text-center">
+    <div id="start-overlay" class="fixed inset-0 z-50 overflow-y-auto bg-paper p-6 text-center">
+      <div class="flex flex-col items-center max-w-md mx-auto py-4">
       <p class="font-serif italic text-ceiba mb-1">Viejo San Juan, Puerto Rico</p>
       <h1 class="text-4xl font-bold tracking-tight mb-2">Old San Juan</h1>
-      <p class="text-sm text-neutral-600 mb-6 max-w-xs">10-stop self-guided GPS &amp; audio walk (~2.9 mi / 4.7 km, ~90 min with stops). Online tour — live map &amp; directions, and it keeps working offline after first load.</p>
+      <img src="assets/illustrations/stop_04.webp" alt="Castillo San Felipe del Morro" class="w-full max-w-md h-44 object-cover rounded-2xl shadow mb-4" />
+      <p class="text-sm text-neutral-600 mb-2 max-w-xs">10-stop self-guided GPS &amp; audio walk (~2.9 mi / 4.7 km, ~90 min with stops). Live map &amp; directions, works offline after first load. Narration in English; transcripts in English, Español, Français, Deutsch, Português.</p>
+      <p id="overlay-price" class="font-bold text-lg mb-4">Unlock the full tour — $9</p>
       <div id="lang-selector" class="flex flex-wrap justify-center gap-2 mb-6" role="radiogroup" aria-label="Language"></div>
       <button id="start-tour-btn" class="px-8 py-4 bg-terracotta text-white font-semibold rounded-full shadow-lg text-lg active:scale-95 transition min-h-[56px]">
         Start Walking Tour
       </button>
+      <div id="overlay-unlock" class="w-full max-w-xs mt-4">
+        <a id="overlay-buy" href="#" class="hidden px-6 py-3 bg-terracotta text-white font-semibold rounded-full min-h-[48px]">Unlock full tour — $9</a>
+        <div class="flex gap-2 mt-2">
+          <input id="overlay-code" type="text" placeholder="Have a code?" autocomplete="off" class="flex-1 border border-niebla rounded-full px-4 py-2.5 text-sm bg-white/70 min-h-[44px]" />
+          <button id="overlay-redeem" class="px-5 py-2.5 bg-ink text-paper rounded-full font-medium min-h-[44px]">Redeem</button>
+        </div>
+        <p id="overlay-unlock-status" class="text-xs mt-2 text-neutral-500"></p>
+      </div>
+      <ol id="overlay-stops" class="w-full max-w-md text-left mt-6 space-y-2"></ol>
       <p id="start-cache-note" class="text-xs text-neutral-500 mt-4"></p>
       <button id="reset-progress-btn" class="text-xs text-neutral-500 underline mt-2 hidden">Reset visited stops</button>
+      </div>
     </div>
 
     <!-- Directions HUD -->
@@ -56,7 +70,7 @@
       <div id="paywall" class="hidden mt-3 border border-niebla rounded-xl p-4 bg-white/60 text-center">
         <p class="text-2xl mb-1">🔒</p>
         <p class="font-bold">Unlock the full tour — <span id="paywall-price">$9</span></p>
-        <p class="text-sm text-neutral-600 mb-3">Stops 1–3 are free. Unlock stops 4–10 with full narration.</p>
+        <p class="text-sm text-neutral-600 mb-3">All 10 stops with GPS narration, illustrations and full transcripts.</p>
         <a id="paywall-buy" href="#" class="inline-block px-6 py-3 bg-terracotta text-white font-semibold rounded-full min-h-[48px]">Unlock full tour</a>
         <div class="flex gap-2 mt-3">
           <input id="unlock-code" type="text" placeholder="Have a code?" autocomplete="off"

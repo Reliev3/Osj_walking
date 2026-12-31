@@ -115,11 +115,11 @@ and audio paths are relative), so both the Netlify root and the Pages
 
 <!-- deploy trigger 2026-12-30 -->
 
-## Paywall (stops 1–3 free, 4–10 locked, $9 placeholder)
+## Paywall (full lock-in: all 10 stops locked, $9 placeholder)
 
 Config in `src/config.js`: `FREE_STOPS`, `PRICE_LABEL`, `PAYMENT_LINK_URL`
 (empty = "Coming soon" disabled button), `VERIFY_ENDPOINT`.
-Locked stops show illustration/title/teaser + lock overlay; markers carry a 🔒
+Owner decision 2026-12-31: no free stops (`FREE_STOPS = 0`). Landing sells pre-purchase: hero illustration, route map, stop list with teasers, duration/distance, languages, price. Locked stops show illustration/title/teaser + lock overlay; markers carry a 🔒
 badge; geofence arrival shows the teaser instead of autoplay. Unlock persists in
 `localStorage` (`osj-unlocked`) and works offline after.
 
