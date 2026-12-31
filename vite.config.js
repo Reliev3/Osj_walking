@@ -24,11 +24,11 @@ export default defineConfig({
       // returns the full 200 response ignoring Range headers, which breaks
       // PMTiles byte-range reads. It lives in a runtime cache with
       // rangeRequests instead (populated explicitly in src/main.js).
-      includeAssets: ['data/tour.json', 'data/route.geojson', 'map/style.json'],
+      includeAssets: ['data/tour.json', 'data/route.geojson', 'map/style.json', 'map/style-online.json'],
       manifest: {
         name: 'Old San Juan Walking Tour',
         short_name: 'OSJ Tour',
-        description: 'Self-guided offline GPS & audio walking tour of Old San Juan',
+        description: 'Self-guided GPS & audio walking tour of Old San Juan — online-first, works offline after first load',
         theme_color: '#F0EDE6',
         background_color: '#F0EDE6',
         display: 'standalone',
@@ -55,6 +55,28 @@ export default defineConfig({
             },
           },
           ...audioRuntimeCaches,
+          {
+            // Online basemap tiles/fonts/sprites (OpenFreeMap) — repeat
+            // visits and brief signal loss served from cache.
+            urlPattern: /^https:\/\/tiles\.openfreemap\.org\/.*/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'osj-online-tiles-v1',
+              expiration: { maxEntries: 500, maxAgeSeconds: 7 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // Live directions (OSRM foot) — network first, cache fallback.
+            urlPattern: /^https:\/\/routing\.openstreetmap\.de\/.*/,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'osj-directions-v1',
+              networkTimeoutSeconds: 4,
+              expiration: { maxEntries: 50, maxAgeSeconds: 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             // Map label glyphs/sprites (Protomaps assets) — cached after first load
             urlPattern: /^https:\/\/protomaps\.github\.io\/basemaps-assets\/.*/,

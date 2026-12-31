@@ -19,3 +19,10 @@ html, body { margin: 0; padding: 0; height: 100%; overscroll-behavior: none; }
   background: #B85C38; border: 3px solid #F0EDE6;
   box-shadow: 0 0 0 2px rgba(26,26,26,.35), 0 1px 4px rgba(0,0,0,.4);
 }
+
+.stop-marker.locked { background: #8A8578; }
+.stop-marker.locked::after {
+  content: '🔒'; position: absolute; top: -8px; right: -8px;
+  font-size: 11px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4));
+}
+.stop-marker { position: relative; }

@@ -1,8 +1,8 @@
-# Old San Juan Walking Tour (PWA MVP)
+# Old San Juan Walking Tour (online-first PWA)
 
-Mobile-first, offline-capable, self-guided GPS + audio walking tour of Old San Juan:
+Mobile-first, online-first with offline fallback, self-guided GPS + audio walking tour of Old San Juan:
 10-stop classic route (~4.65 km / 2.9 mi street-snapped walking route, ~90 min with stops), narration in EN/ES/FR/DE/PT.
-Static Vite PWA — no backend, no live TTS/image APIs on the client.
+Static Vite PWA + one Netlify Function (unlock-code verification). No live TTS/image APIs on the client.
 
 ## Quick start
 
@@ -15,20 +15,29 @@ npm run preview
 
 ## How it works
 
-- **Map**: MapLibre GL JS + a single clipped Protomaps PMTiles file
-  (`public/map/osj.pmtiles`, 745 KB, bbox `[-66.128,18.460,-66.105,18.474]`, maxzoom 16),
-  styled to the palette in `public/map/style.json` (regenerate: `npm run style`).
-  Label glyphs/sprites load from protomaps.github.io on first load and are runtime-cached.
+- **Map (online-first)**: OpenFreeMap vector tiles (no API key,
+  `tiles.openfreemap.org/planet`, OpenMapTiles schema) with a palette recolor of
+  Positron bundled as `public/map/style-online.json` (regenerate:
+  `python3 scripts/make-online-style.py`). No maxBounds online — wander freely.
+  Tiles/fonts/sprites runtime-cached (CacheFirst, 500 entries, 7 days).
+- **Offline fallback**: local Protomaps PMTiles (`public/map/osj.pmtiles`, 745 KB,
+  `public/map/style.json`) used when offline at load or after repeated online
+  source errors; bounds then clamp to the archive bbox. Archive is background-cached
+  on first load and Range-sliced by the SW offline.
+- **Live directions**: "Directions to next stop" (HUD + stop sheet) routes from
+  current GPS/mock position via OSRM foot router (routing.openstreetmap.de),
+  draws the line with distance/time; offline it points to the dashed static route.
 - **Geofencing**: `watchPosition` + Haversine distance to each stop's
   `trigger_radius_m`. Visited stops persist in `localStorage` and never re-trigger
   while lingering (exit hysteresis at 1.6× radius). Manual fallback: tap any numbered
   marker, or Prev/Next in the stop sheet.
-- **Audio**: "Start Walking Tour" tap unlocks the iOS audio context. Narration is
-  pre-generated static MP3; only the selected language is fetched/cached
-  (CacheFirst, cache name `osj-audio-${lang}-v${audioVersion}`).
-- **Offline**: Workbox precaches app shell, `tour.json`, `route.geojson`, `style.json`,
-  `osj.pmtiles`, illustrations and icons (~2.3 MB). Cache status pill shows
-  "Offline ready — X MB cached". Missing MP3/illustration assets degrade gracefully.
+- **Audio**: "Start Walking Tour" tap unlocks the iOS audio context. EN narration
+  streams on demand (no upfront prefetch); only the next stop is background-cached,
+  and played files stay available offline (CacheFirst `osj-audio-en-v1`).
+  ES/FR/DE/PT: transcripts only for now — sheet shows an "audio coming soon" note.
+- **Offline**: Workbox precaches app shell, `tour.json`, `route.geojson`, both map
+  styles, illustrations and icons. PMTiles/audio/online tiles are runtime-cached
+  (see above). Instant start online; offline copy works after first load.
 - **Route**: street-snapped walking route 1→10 (open route, ends at La Fortaleza;
   not a closed loop), 4,650 m, OSRM foot profile via routing.openstreetmap.de
   (FOSSGIS) on OSM data, retrieved 2026-12-30. Note the real routed distance is
@@ -102,6 +111,48 @@ and audio paths are relative), so both the Netlify root and the Pages
 1. **Narration ES/FR/DE/PT**: scripts/transcripts done for all 5 languages; EN MP3s generated. Generate remaining languages (same voice family if possible) when scope expands.
 2. **On-site coordinate verification**: stop coordinates are desk estimates; verify
    standing points, sightlines, shade, and tune trigger radii for urban-canyon drift.
-3. **Monetization (v1.1)**: Stripe Payment Link + unlock code — deferred.
+3. **Monetization**: paywall built (below); processor account + payment link still to set up.
 
 <!-- deploy trigger 2026-12-30 -->
+
+## Paywall (stops 1–3 free, 4–10 locked, $9 placeholder)
+
+Config in `src/config.js`: `FREE_STOPS`, `PRICE_LABEL`, `PAYMENT_LINK_URL`
+(empty = "Coming soon" disabled button), `VERIFY_ENDPOINT`.
+Locked stops show illustration/title/teaser + lock overlay; markers carry a 🔒
+badge; geofence arrival shows the teaser instead of autoplay. Unlock persists in
+`localStorage` (`osj-unlocked`) and works offline after.
+
+Verification is server-side only: `netlify/functions/verify-unlock.cjs`
+(POST `{code}` → `{ok}`). **No valid codes are in the client bundle.**
+
+### Owner setup (one time)
+1. Netlify dashboard → osj-walking → Site configuration → Environment variables:
+   - `UNLOCK_CODES` = comma-separated codes, e.g. `OSJ-TEST-2026,OSJ-OWNER-7F3K`
+     (these two are the documented test/owner codes — change the owner one).
+   - Optional `UNLOCK_SECRET` = long random string, enables signed tokens
+     `OSJ1.<base64url-json>.<hex-hmac-sha256>` for issuing per-buyer codes.
+   API alternative: `PUT https://api.netlify.com/api/v1/accounts/{account_id}/env/UNLOCK_CODES`
+   with the Netlify token (see custom.netlify connector).
+2. Create a checkout with a processor and paste its URL into
+   `PAYMENT_LINK_URL` in `src/config.js`, then deploy (one push = 15 Netlify
+   Free credits; batch changes).
+3. Set the processor success redirect to
+   `https://osj-walking.netlify.app/?unlock=CODE` (magic link, stripped from URL
+   after redeem) or email the buyer a code to redeem manually.
+
+### Processor options (verify eligibility at signup — do not assume)
+- **Stripe** Payment Links: simplest if Puerto Rico business eligibility
+  confirms at signup.
+- **Paddle / Dodo Payments**: merchant-of-record, handles tax; good fallback.
+- **PayPal** checkout/link: widely available in PR, clunkier redirect flow.
+
+### Issuing codes
+- Manual: add a code to `UNLOCK_CODES` (comma list) and redeploy is NOT needed
+  for env changes to functions on Netlify (new invocations read new env).
+- Per-buyer signed token: with `UNLOCK_SECRET` set, mint
+  `OSJ1.` + base64url(`{"exp":<unix>}`) + `.` + hex HMAC-SHA256(payload, secret).
+
+### Deploy credits
+Netlify Free = 300 credits/month hard cap; production deploy = 15 credits,
+bandwidth 20/GB, requests 2/10k. Batch changes into single pushes.

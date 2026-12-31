@@ -9,6 +9,7 @@ import { Protocol } from 'pmtiles';
 import { registerSW } from 'virtual:pwa-register';
 import './style.css';
 import { distanceM, pointAlongLine } from './geo.js';
+import { FREE_STOPS, PRICE_LABEL, PAYMENT_LINK_URL, VERIFY_ENDPOINT } from './config.js';
 
 const DEV = new URLSearchParams(location.search).has('dev');
 const $ = (id) => document.getElementById(id);
@@ -20,6 +21,32 @@ const store = {
 };
 
 let tour, routeCoords, map, lang, activeStop = null, userMarker = null, mockPos = null;
+let unlocked = localStorage.getItem('osj-unlocked') === '1';
+const isLocked = (stop) => stop.order > FREE_STOPS && !unlocked;
+async function redeemCode(code) {
+  const status = $('unlock-status');
+  if (status) status.textContent = 'Checking…';
+  try {
+    const res = await fetch(VERIFY_ENDPOINT, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      unlocked = true;
+      localStorage.setItem('osj-unlocked', '1');
+      refreshMarkers();
+      if (status) status.textContent = '✓ Unlocked — enjoy the full tour!';
+      if (activeStop) openStop(activeStop);
+      return true;
+    }
+    if (status) status.textContent = 'That code did not work.';
+  } catch {
+    if (status) status.textContent = 'Could not verify — check connection and retry.';
+  }
+  return false;
+}
+let currentPos = null, onlineBasemap = false, offlineStyle = null, tileErrors = 0, directionsGeoJSON = null;
 let visited = store.visited;
 const markers = new Map();
 
@@ -42,7 +69,7 @@ async function reportCacheSize() {
         if (res) bytes += (await res.clone().blob()).size;
       }
     }
-    if (count) setCacheStatus(`✓ Offline ready — ${(bytes / 1048576).toFixed(1)} MB cached`);
+    if (count && !navigator.onLine) setCacheStatus(`✓ Offline copy — ${(bytes / 1048576).toFixed(1)} MB cached`);
   } catch { /* non-fatal */ }
 }
 function updateOnlineBanner() {
@@ -54,7 +81,7 @@ addEventListener('offline', updateOnlineBanner);
 if ('serviceWorker' in navigator) {
   registerSW({
     immediate: true,
-    onOfflineReady() { setCacheStatus('✓ Offline ready'); reportCacheSize(); },
+    onOfflineReady() { $('start-cache-note').textContent = 'Online tour · works offline after first load'; reportCacheSize(); },
     onNeedRefresh() { setCacheStatus('Update available — reopen to refresh'); },
     onRegisteredSW() { reportCacheSize(); },
   });
@@ -80,14 +107,28 @@ function contentFor(stop) {
 }
 function openStop(stop, { autoplay = false } = {}) {
   activeStop = stop;
-  visited.add(stop.id);
-  store.visited = visited;
+  if (!isLocked(stop)) { visited.add(stop.id); store.visited = visited; }
   refreshMarkers();
   const c = contentFor(stop);
   $('stop-kicker').textContent = `Stop ${stop.order} / ${tour.stops.length}`;
   $('stop-title').textContent = c.title;
   $('stop-subtitle').textContent = c.subtitle || '';
-  $('stop-transcript').textContent = c.transcript || '';
+  const locked = isLocked(stop);
+  $('stop-transcript').textContent = locked
+    ? (c.transcript || '').slice(0, 280).trim() + '…'
+    : (c.transcript || '');
+  $('paywall').classList.toggle('hidden', !locked);
+  if (locked) {
+    $('paywall-price').textContent = PRICE_LABEL;
+    const buy = $('paywall-buy');
+    if (PAYMENT_LINK_URL) {
+      buy.href = PAYMENT_LINK_URL; buy.textContent = 'Unlock full tour';
+      buy.classList.remove('opacity-50', 'pointer-events-none');
+    } else {
+      buy.removeAttribute('href'); buy.textContent = 'Coming soon';
+      buy.classList.add('opacity-50', 'pointer-events-none');
+    }
+  }
   const img = $('stop-img');
   img.onerror = () => img.classList.add('hidden');
   img.onload = () => img.classList.remove('hidden');
@@ -95,13 +136,22 @@ function openStop(stop, { autoplay = false } = {}) {
   img.alt = c.title;
   const audio = $('stop-audio');
   $('audio-error').classList.add('hidden');
-  audio.onerror = () => $('audio-error').classList.remove('hidden');
-  if (audio.dataset.src !== c.audio) {
+  // Only EN narration is recorded so far; other languages show the
+  // transcript with a note instead of a broken player.
+  const hasAudio = lang === 'en' && !locked;
+  audio.classList.toggle('hidden', !hasAudio);
+  const coming = $('audio-coming');
+  coming.classList.toggle('hidden', hasAudio || locked);
+  if (!hasAudio) coming.textContent = `Audio in ${tour.languages[lang].label} coming soon — transcript below.`;
+  audio.onerror = () => { if (hasAudio) $('audio-error').classList.remove('hidden'); };
+  if (hasAudio && audio.dataset.src !== c.audio) {
     audio.dataset.src = c.audio;
+    audio.preload = 'auto'; // stream on demand, no upfront download
     audio.src = c.audio;
   }
+  preloadNextAudio(stop);
   $('stop-sheet').classList.remove('hidden');
-  if (autoplay) audio.play().catch(() => $('audio-error').classList.remove('hidden'));
+  if (autoplay && hasAudio) audio.play().catch(() => { /* autoplay policy: user taps play */ });
   map?.easeTo({ center: stop.coordinates, zoom: Math.max(map.getZoom(), 16.5) });
 }
 function closeStop() {
@@ -127,12 +177,15 @@ function refreshMarkers() {
     if (!el) continue;
     el.classList.toggle('visited', visited.has(stop.id));
     el.classList.toggle('active', activeStop?.id === stop.id);
+    el.classList.toggle('locked', isLocked(stop));
   }
 }
 
 // ---------- Geofencing ----------
 let insideStopId = null; // hysteresis: must exit before re-trigger
 function onPosition(lngLat, accuracyM) {
+  currentPos = lngLat;
+  $('directions-btn').classList.remove('hidden');
   if (!userMarker) {
     const el = document.createElement('div');
     el.className = 'user-dot';
@@ -178,15 +231,55 @@ function startGeolocation() {
   );
 }
 
-// Prefetch selected-language audio into its versioned runtime cache.
-async function prefetchAudio() {
-  if (!navigator.onLine) return;
-  for (const stop of tour.stops) {
-    const url = contentFor(stop).audio;
-    try { await fetch(url); } catch { /* missing MP3s are expected pre-production */ }
-  }
-  reportCacheSize();
+// Stream audio on demand; quietly background-cache only the NEXT stop
+// (runtime CacheFirst keeps played files available offline).
+function preloadNextAudio(stop) {
+  if (!navigator.onLine || lang !== 'en') return;
+  const sorted = [...tour.stops].sort((a, b) => a.order - b.order);
+  const next = sorted[sorted.findIndex((x) => x.id === stop.id) + 1];
+  if (next) fetch(next.content.en.audio).catch(() => {});
 }
+
+// ---------- Live directions (OSRM foot router) ----------
+function nextStopTarget() {
+  const sorted = [...tour.stops].sort((a, b) => a.order - b.order);
+  return sorted.find((x) => !visited.has(x.id)) ||
+    sorted[Math.min((activeStop?.order || 0), sorted.length - 1)];
+}
+async function showDirections() {
+  const info = $('directions-info');
+  const target = nextStopTarget();
+  const from = currentPos || mockPos;
+  info.classList.remove('hidden');
+  if (!from) { info.textContent = 'Waiting for GPS…'; return; }
+  if (!navigator.onLine) {
+    info.textContent = `Offline — follow the dashed route to ${target.content[lang]?.title || target.content.en.title}`;
+    return;
+  }
+  info.textContent = 'Routing…';
+  try {
+    const url = `https://routing.openstreetmap.de/routed-foot/route/v1/foot/` +
+      `${from[0]},${from[1]};${target.coordinates[0]},${target.coordinates[1]}` +
+      `?overview=full&geometries=geojson`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.code !== 'Ok' || !data.routes?.length) throw new Error(data.code || 'no route');
+    const r = data.routes[0];
+    directionsGeoJSON = { type: 'Feature', geometry: r.geometry, properties: {} };
+    addOverlays();
+    const mins = Math.max(1, Math.round(r.duration / 60));
+    const dist = r.distance >= 1000 ? `${(r.distance / 1000).toFixed(1)} km` : `${Math.round(r.distance)} m`;
+    info.textContent = `→ ${target.content[lang]?.title || target.content.en.title} · ${dist} · ${mins} min walk`;
+    const coords = r.geometry.coordinates;
+    const bounds = coords.reduce((b, c) => b.extend(c),
+      new maplibregl.LngLatBounds(coords[0], coords[0]));
+    map.fitBounds(bounds, { padding: 60, maxZoom: 17 });
+  } catch {
+    info.textContent = 'Directions unavailable — follow the dashed route';
+  }
+}
+$('directions-btn').addEventListener('click', showDirections);
+$('stop-directions').addEventListener('click', () => { closeStop(); showDirections(); });
 
 // ---------- Mock-GPS dev harness ----------
 function initDevHarness() {
@@ -224,9 +317,59 @@ function initDevHarness() {
   apply();
 }
 
+
+// Route + directions overlays; re-added after any basemap style swap.
+function addOverlays() {
+  if (!map || !map.isStyleLoaded()) return;
+  if (!map.getSource('route')) {
+    map.addSource('route', { type: 'geojson', data: 'data/route.geojson' });
+    map.addLayer({
+      id: 'route-line', type: 'line', source: 'route',
+      filter: ['==', ['get', 'featureType'], 'route'],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#B85C38', 'line-width': 4, 'line-opacity': 0.9, 'line-dasharray': [1.5, 1.2] },
+    });
+  }
+  if (directionsGeoJSON) {
+    if (map.getSource('directions')) map.getSource('directions').setData(directionsGeoJSON);
+    else {
+      map.addSource('directions', { type: 'geojson', data: directionsGeoJSON });
+      map.addLayer({
+        id: 'directions-line', type: 'line', source: 'directions',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#3A5A40', 'line-width': 6, 'line-opacity': 0.95 },
+      });
+    }
+  }
+}
+function fallbackToOfflineBasemap() {
+  if (!onlineBasemap || !offlineStyle) return;
+  onlineBasemap = false;
+  map.setMaxBounds([
+    [tour.map.bounds[0], tour.map.bounds[1]],
+    [tour.map.bounds[2], tour.map.bounds[3]],
+  ]);
+  map.setStyle(offlineStyle);
+  map.once('style.load', addOverlays);
+  $('offline-banner').textContent = 'Offline map — cached tour';
+  $('offline-banner').classList.remove('hidden');
+}
+
 // ---------- Init ----------
 async function init() {
   updateOnlineBanner();
+  $('unlock-redeem').addEventListener('click', () => {
+    const code = $('unlock-code').value.trim();
+    if (code) redeemCode(code);
+  });
+  // Magic link: ?unlock=CODE (payment success redirect). Strip from URL.
+  const params = new URLSearchParams(location.search);
+  if (params.has('unlock')) {
+    const code = params.get('unlock');
+    params.delete('unlock');
+    history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : ''));
+    if (code && !unlocked) redeemCode(code);
+  }
   const [tourRes, routeRes] = await Promise.all([
     fetch('data/tour.json'),
     fetch('data/route.geojson'),
@@ -265,43 +408,53 @@ async function init() {
   const protocol = new Protocol();
   maplibregl.addProtocol('pmtiles', protocol.tile);
 
-  // Populate the runtime map cache with the full PMTiles archive so the
-  // service worker can slice Range requests from cache when offline.
-  // (Range requests alone would only ever cache 206 partial responses.)
+  // Offline fallback archive: populate runtime cache in background so the
+  // SW can slice Range requests offline. Non-blocking (online-first).
   if ('caches' in window) {
     caches.open('osj-map-v1').then(async (cache) => {
       const url = new URL(tour.map.pmtilesUrl, location.href).href;
       if (!(await cache.match(url))) await cache.add(url);
-    }).catch(() => { /* online range reads still work */ });
+    }).catch(() => {});
   }
 
-  // Rewrite PMTiles source to an absolute URL so it works under any base path
-  // (Netlify root or GitHub Pages /Osj_walking/ subpath).
-  const style = await (await fetch(tour.map.styleUrl)).json();
-  style.sources.protomaps.url =
+  // Offline style: local PMTiles (Protomaps schema), absolute URL for any base.
+  offlineStyle = await (await fetch(tour.map.styleUrl)).json();
+  offlineStyle.sources.protomaps.url =
     'pmtiles://' + new URL(tour.map.pmtilesUrl, location.href).href;
+
+  // Online style: OpenFreeMap vector tiles (OpenMapTiles schema), palette
+  // recolor of Positron, bundled as style-online.json. No API key.
+  let onlineStyle = null;
+  try { onlineStyle = await (await fetch('map/style-online.json')).json(); } catch {}
+  onlineBasemap = !!(onlineStyle && navigator.onLine);
 
   map = new maplibregl.Map({
     container: 'map',
-    style,
+    style: onlineBasemap ? onlineStyle : offlineStyle,
     center: tour.map.initialCenter,
     zoom: tour.map.initialZoom,
-    maxBounds: [
+    // Online: wander freely. Offline fallback is bounded to the archive.
+    ...(onlineBasemap ? {} : { maxBounds: [
       [tour.map.bounds[0], tour.map.bounds[1]],
       [tour.map.bounds[2], tour.map.bounds[3]],
-    ],
+    ] }),
     attributionControl: { compact: true },
   });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
+  // Fall back to PMTiles if the online source keeps failing.
+  map.on('error', (e) => {
+    if (!onlineBasemap) return;
+    // Only vector-source failures count (glyph/sprite hiccups must not
+    // trigger a basemap swap).
+    if (e?.sourceId === 'openmaptiles') {
+      if (++tileErrors >= 3) fallbackToOfflineBasemap();
+    }
+  });
+  addEventListener('offline', () => { /* keep online tiles from cache; banner shows */ });
+
   map.on('load', () => {
-    map.addSource('route', { type: 'geojson', data: 'data/route.geojson' });
-    map.addLayer({
-      id: 'route-line', type: 'line', source: 'route',
-      filter: ['==', ['get', 'featureType'], 'route'],
-      layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#B85C38', 'line-width': 4, 'line-opacity': 0.9, 'line-dasharray': [1.5, 1.2] },
-    });
+    addOverlays();
     for (const stop of tour.stops) {
       const el = document.createElement('button');
       el.className = 'stop-marker';
@@ -312,13 +465,13 @@ async function init() {
     }
     refreshMarkers();
     initDevHarness();
+    if (DEV) $('directions-btn').classList.remove('hidden');
   });
 
   $('start-tour-btn').addEventListener('click', () => {
     unlockAudio();
     $('start-overlay').classList.add('hidden');
     startGeolocation();
-    prefetchAudio();
     if (DEV && mockPos) onPosition(mockPos, 5);
   });
 
