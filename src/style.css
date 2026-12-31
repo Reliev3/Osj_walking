@@ -37,6 +37,13 @@ html, body { margin: 0; padding: 0; height: 100%; overscroll-behavior: none; }
 body.sheet-open #directions-hud,
 body.sheet-open #gps-status { display: none !important; }
 
+.stop-marker.visited::after {
+  content: '✓'; position: absolute; top: -8px; right: -8px;
+  width: 16px; height: 16px; border-radius: 9999px;
+  background: #F0EDE6; color: #3A5A40; border: 1.5px solid #3A5A40;
+  font: 700 11px/14px Inter, Helvetica, Arial, sans-serif; text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,.35);
+}
 .stop-marker.locked { background: #8A8578; }
 .stop-marker.locked::after {
   content: '🔒'; position: absolute; top: -8px; right: -8px;

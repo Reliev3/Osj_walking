@@ -27,10 +27,13 @@ npm run preview
 - **Live directions**: "Directions to next stop" (HUD + stop sheet) routes from
   current GPS/mock position via OSRM foot router (routing.openstreetmap.de),
   draws the line with distance/time; offline it points to the dashed static route.
-- **Geofencing**: `watchPosition` + Haversine distance to each stop's
-  `trigger_radius_m`. Visited stops persist in `localStorage` and never re-trigger
-  while lingering (exit hysteresis at 1.6× radius). Manual fallback: tap any numbered
-  marker, or Prev/Next in the stop sheet.
+- **Geofencing (trigger, not a gate)**: `watchPosition` + Haversine distance to
+  each stop's `trigger_radius_m`. Arrival shows a "You've arrived" toast, vibrates
+  (200 ms where supported) and autoplays narration. Unlocked stops are always
+  manually playable anywhere — tap any marker or Prev/Next. Within 100 m but
+  outside the trigger radius, an "I'm here — play" override appears (GPS-drift
+  cover). Visited stops get a ✓ badge on marker + landing list, persist in
+  `localStorage`, and never re-trigger while lingering (exit hysteresis 1.6×).
 - **Audio**: "Start Walking Tour" tap unlocks the iOS audio context. EN narration
   streams on demand (no upfront prefetch); only the next stop is background-cached,
   and played files stay available offline (CacheFirst `osj-audio-en-v1`).

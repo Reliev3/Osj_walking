@@ -35,7 +35,7 @@ async function redeemCode(code, statusEl) {
     if (res.ok && data.ok) {
       unlocked = true;
       localStorage.setItem('osj-unlocked', '1');
-      refreshMarkers(); renderOverlay();
+      refreshMarkers(); renderOverlay(); updateImHere();
       if (status) status.textContent = '✓ Unlocked — enjoy the full tour!';
       if (activeStop) openStop(activeStop);
       return true;
@@ -47,6 +47,7 @@ async function redeemCode(code, statusEl) {
   return false;
 }
 let currentPos = null, onlineBasemap = false, offlineStyle = null, tileErrors = 0, directionsGeoJSON = null;
+let tourStarted = false; // geofence triggers only after Start (not behind landing)
 // Live-location UX state
 let followMe = true, displayedPos = null, lastAccuracyM = null, lastHeading = null;
 let posAnim = null; // {from, to, start} rAF glide between GPS fixes
@@ -108,6 +109,45 @@ function unlockAudio() {
 function contentFor(stop) {
   return stop.content[lang] || stop.content.en;
 }
+// Geofence-as-trigger, no double lock: arrival autoplays + celebrates,
+// but unlocked content is always manually playable anywhere. The
+// "I'm here" override covers GPS drift near (≤100 m) a stop.
+let toastTimer = null;
+function showArrivalToast(stop) {
+  const toast = $('arrival-toast');
+  toast.textContent = `✓ You've arrived: ${contentFor(stop).title}`;
+  toast.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+  try { navigator.vibrate?.(200); } catch { /* unsupported */ }
+}
+function imHereCandidate() {
+  if (!tour || !currentPos || !unlocked || !tourStarted) return null;
+  let best = null, bestD = Infinity;
+  for (const stop of tour.stops) {
+    const d = distanceM(currentPos, stop.coordinates);
+    if (d < bestD) { bestD = d; best = stop; }
+  }
+  return best && bestD <= 100 && bestD > best.trigger_radius_m ? best : null;
+}
+function updateImHere() {
+  const candidate = imHereCandidate();
+  const hud = $('im-here-hud');
+  hud.classList.toggle('hidden', !candidate || !!activeStop);
+  if (candidate) hud.title = contentFor(candidate).title;
+  const sheetBtn = $('im-here-btn');
+  const showSheet = !!(candidate && activeStop && candidate.id === activeStop.id);
+  sheetBtn.classList.toggle('hidden', !showSheet);
+}
+function imHerePlay() {
+  const stop = (activeStop && imHereCandidate()?.id === activeStop.id)
+    ? activeStop : imHereCandidate();
+  if (!stop) return;
+  insideStopId = stop.id; // don't re-trigger on the next fix
+  showArrivalToast(stop);
+  openStop(stop, { autoplay: true }); // marks visited
+  updateImHere();
+}
 function openStop(stop, { autoplay = false } = {}) {
   activeStop = stop;
   if (!isLocked(stop)) { visited.add(stop.id); store.visited = visited; }
@@ -157,6 +197,7 @@ function openStop(stop, { autoplay = false } = {}) {
   $('stop-sheet').scrollTop = 0; // hero first, scroll for content
   document.body.classList.add('sheet-open'); // hide HUD behind sheet
   if (autoplay && hasAudio) audio.play().catch(() => { /* autoplay policy: user taps play */ });
+  updateImHere();
   map?.easeTo({ center: stop.coordinates, zoom: Math.max(map.getZoom(), 16.5) });
 }
 function closeStop() {
@@ -165,6 +206,7 @@ function closeStop() {
   $('stop-audio').pause();
   activeStop = null;
   refreshMarkers();
+  updateImHere();
 }
 function stepStop(delta) {
   const sorted = [...tour.stops].sort((a, b) => a.order - b.order);
@@ -172,6 +214,8 @@ function stepStop(delta) {
   const next = sorted[Math.min(Math.max(i + delta, 0), sorted.length - 1)];
   if (next) openStop(next);
 }
+$('im-here-btn').addEventListener('click', imHerePlay);
+$('im-here-hud').addEventListener('click', imHerePlay);
 $('stop-close').addEventListener('click', closeStop);
 $('stop-prev').addEventListener('click', () => stepStop(-1));
 $('stop-next').addEventListener('click', () => stepStop(1));
@@ -186,6 +230,7 @@ function refreshMarkers() {
     el.classList.toggle('active', activeStop?.id === stop.id);
     el.classList.toggle('locked', isLocked(stop));
   }
+  renderOverlay(); // keep landing list checkmarks/locks in sync
 }
 
 
@@ -306,11 +351,13 @@ function onPosition(lngLat, accuracyM, heading = null) {
     const s = tour.stops.find((x) => x.id === insideStopId);
     if (distanceM(lngLat, s.coordinates) > s.trigger_radius_m * 1.6) insideStopId = null;
   }
-  if (nearest && nearestD <= nearest.trigger_radius_m && insideStopId !== nearest.id) {
+  if (tourStarted && nearest && nearestD <= nearest.trigger_radius_m && insideStopId !== nearest.id) {
     insideStopId = nearest.id;
+    if (!isLocked(nearest)) showArrivalToast(nearest); // toast + vibrate
     if (!visited.has(nearest.id)) openStop(nearest, { autoplay: true });
     else if (!activeStop) openStop(nearest);
   }
+  updateImHere();
 }
 
 function startGeolocation() {
@@ -529,7 +576,8 @@ function renderOverlay() {
       const div = document.createElement('div');
       const t = document.createElement('p');
       t.className = 'font-semibold text-sm leading-tight';
-      t.textContent = `${stop.order}. ${c.title} ${isLocked(stop) ? '🔒' : ''}`;
+      t.textContent = `${stop.order}. ${c.title} ${isLocked(stop) ? '🔒' : visited.has(stop.id) ? '✓' : ''}`;
+      if (visited.has(stop.id) && !isLocked(stop)) li.classList.add('opacity-75');
       const sub = document.createElement('p');
       sub.className = 'font-serif italic text-xs text-neutral-600';
       sub.textContent = c.subtitle || '';
@@ -662,6 +710,7 @@ async function init() {
   });
 
   $('start-tour-btn').addEventListener('click', () => {
+    tourStarted = true;
     unlockAudio();
     $('start-overlay').classList.add('hidden');
     startGeolocation();
