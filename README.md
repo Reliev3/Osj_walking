@@ -5,7 +5,7 @@ Mobile-first, online-first with offline fallback, self-guided GPS + audio walkin
 Static Vite PWA + one Netlify Function (unlock-code verification). No live TTS/image APIs on the client.
 Marketing landing at `/` (`index.html`, static/SEO), tour app at `/app` (`app.html`,
 PWA start_url; same origin so unlock localStorage carries over). Buy CTA on the
-landing mirrors `PAYMENT_LINK_URL` in `src/config.js` (empty = Coming soon).
+landing buy CTA = Stripe Payment Link (Managed Payments, $5.99, wired 2026-12-31).
 
 ## Quick start
 
@@ -128,7 +128,9 @@ and audio paths are relative), so both the Netlify root and the Pages
 ## Paywall (full lock-in: all 10 stops locked, $5.99)
 
 Config in `src/config.js`: `FREE_STOPS`, `PRICE_LABEL`, `PAYMENT_LINK_URL`
-(empty = "Coming soon" disabled button), `VERIFY_ENDPOINT`.
+(Stripe link), `VERIFY_ENDPOINT`, `ANALYTICS` placeholders (Umami/Plausible/
+Meta Pixel IDs empty — funnel events log to localStorage `osj-funnel` +
+console via `src/analytics.js`; UTMs pass to Stripe as `client_reference_id`).
 Owner decision 2026-12-31: no free stops (`FREE_STOPS = 0`). Landing sells pre-purchase: hero illustration, route map, stop list with teasers, duration/distance, languages, price. Locked stops show illustration/title/teaser + lock overlay; markers carry a 🔒
 badge; geofence arrival shows the teaser instead of autoplay. Unlock persists in
 `localStorage` (`osj-unlocked`) and works offline after.
@@ -144,12 +146,12 @@ Verification is server-side only: `netlify/functions/verify-unlock.cjs`
      `OSJ1.<base64url-json>.<hex-hmac-sha256>` for issuing per-buyer codes.
    API alternative: `PUT https://api.netlify.com/api/v1/accounts/{account_id}/env/UNLOCK_CODES`
    with the Netlify token (see custom.netlify connector).
-2. Create a checkout with a processor and paste its URL into
-   `PAYMENT_LINK_URL` in `src/config.js`, then deploy (one push = 15 Netlify
-   Free credits; batch changes).
-3. Set the processor success redirect to
-   `https://osj-walking.netlify.app/?unlock=CODE` (magic link, stripped from URL
-   after redeem) or email the buyer a code to redeem manually.
+2. DONE 2026-12-31: Stripe Payment Link (Managed Payments) in
+   `PAYMENT_LINK_URL`; `UNLOCK_SECRET` set in Netlify env via API.
+3. Owner: set Stripe Payment Link after-payment redirect to
+   `https://cartomapa.com/app?unlock=OSJ1.<signed-buyer-token>` (token given
+   to owner privately, never committed; magic link stripped from URL after
+   redeem). Same token works on osj-walking.netlify.app/app.
 
 ### Processor options (verify eligibility at signup — do not assume)
 - **Stripe** Payment Links: simplest if Puerto Rico business eligibility

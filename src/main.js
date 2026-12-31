@@ -9,7 +9,8 @@ import { Protocol } from 'pmtiles';
 import { registerSW } from 'virtual:pwa-register';
 import './style.css';
 import { distanceM, pointAlongLine } from './geo.js';
-import { FREE_STOPS, PRICE_LABEL, PAYMENT_LINK_URL, VERIFY_ENDPOINT } from './config.js';
+import { FREE_STOPS, PRICE_LABEL, PAYMENT_LINK_URL, VERIFY_ENDPOINT, paymentUrl } from './config.js';
+import { track } from './analytics.js';
 
 const DEV = new URLSearchParams(location.search).has('dev');
 const $ = (id) => document.getElementById(id);
@@ -34,6 +35,7 @@ async function redeemCode(code, statusEl) {
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
       unlocked = true;
+      track('unlock_success');
       localStorage.setItem('osj-unlocked', '1');
       refreshMarkers(); renderOverlay(); updateImHere();
       if (status) status.textContent = '✓ Unlocked — enjoy the full tour!';
@@ -165,10 +167,10 @@ function openStop(stop, { autoplay = false } = {}) {
     $('paywall-price').textContent = PRICE_LABEL;
     const buy = $('paywall-buy');
     if (PAYMENT_LINK_URL) {
-      buy.href = PAYMENT_LINK_URL; buy.textContent = 'Unlock full tour';
+      buy.href = paymentUrl(); buy.textContent = 'Unlock full tour'; buy.onclick = () => track('buy_click', { from: 'paywall' });
       buy.classList.remove('opacity-50', 'pointer-events-none');
     } else {
-      buy.removeAttribute('href'); buy.textContent = 'Coming soon';
+      buy.removeAttribute('href'); buy.textContent = 'Unlock full tour';
       buy.classList.add('opacity-50', 'pointer-events-none');
     }
   }
@@ -554,7 +556,7 @@ function renderOverlay() {
   const buy = $('overlay-buy');
   if (buy) {
     if (PAYMENT_LINK_URL && !unlocked) {
-      buy.href = PAYMENT_LINK_URL;
+      buy.href = paymentUrl(); buy.onclick = () => track('buy_click', { from: 'overlay' });
       buy.textContent = `Unlock full tour — ${PRICE_LABEL}`;
       buy.classList.remove('hidden'); buy.classList.add('inline-block');
     } else { buy.classList.add('hidden'); buy.classList.remove('inline-block'); }
@@ -588,6 +590,7 @@ function renderOverlay() {
 
 // ---------- Init ----------
 async function init() {
+  track('app_view', { unlocked });
   updateOnlineBanner();
   $('unlock-redeem').addEventListener('click', () => {
     const code = $('unlock-code').value.trim();

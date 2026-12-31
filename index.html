@@ -70,9 +70,7 @@
     <p class="lede">A self-guided GPS audio walking tour through 500 years of walled-city history: El Morro, La Fortaleza, blue adoquines and garitas. Narration starts automatically when you arrive at each stop — pause for coffee, skip the group, walk it your way.</p>
     <img src="assets/illustrations/stop_04.webp" alt="Illustration of Castillo San Felipe del Morro above the Atlantic" />
     <div class="cta">
-      <!-- Buy state mirrors PAYMENT_LINK_URL in src/config.js: empty = Coming soon.
-           When a payment link exists, point this href at it and drop aria-disabled. -->
-      <a class="btn btn-primary" href="#" aria-disabled="true">Unlock the full tour — $5.99 · Coming soon</a>
+      <a class="btn btn-primary buy-btn" href="https://buy.stripe.com/bJe8wHezI1eg7vc4ZJ5J600">Unlock the full tour — $5.99</a>
       <a class="btn btn-ghost" href="/app">Preview the route</a>
     </div>
     <p class="price-note">Ship excursion: <s>$65 per person</s>, fixed schedule, group of 40. <strong>This tour: $5.99</strong>, your schedule, your pace. Have an unlock code? Redeem it in the tour.</p>
@@ -115,15 +113,15 @@
     <details><summary>Will I make it back to my ship?</summary><p>The route is 3.6 km and takes about 90 minutes with stops — most port calls give you 6–9 hours. Piers 3 and 4 are a short walk from the route's end at Plaza de Armas. The tour never promises the ship will wait: check your all-aboard time, and if you're short on time, play stops in any order or skip ahead — every stop works on its own.</p></details>
     <details><summary>Does it work without signal or roaming data?</summary><p>Yes. Load the tour once on ship or café Wi-Fi and it keeps working offline — map, narration you've played, and transcripts are cached on your phone. Live directions and fresh map tiles use data when you have it.</p></details>
     <details><summary>What languages?</summary><p>Narration is in English today; Spanish narration is coming next. Full transcripts are already available in English, Español, Français, Deutsch and Português.</p></details>
-    <details><summary>One purchase for our group?</summary><p>Pricing is $5.99 for the full tour. Party/multi-device terms will be confirmed at checkout when sales open — check there before buying for a group.</p></details>
-    <details><summary>What if it rains, or I need a refund?</summary><p>Old San Juan rain usually passes fast, and the tour stays unlocked on your phone — walk it later the same day or on a return visit. Refund terms will be stated at checkout when sales open.</p></details>
+    <details><summary>One purchase for our group?</summary><p>Pricing is $5.99 for the full tour. Party/multi-device terms are shown at checkout — check there before buying for a group.</p></details>
+    <details><summary>What if it rains, or I need a refund?</summary><p>Old San Juan rain usually passes fast, and the tour stays unlocked on your phone — walk it later the same day or on a return visit. Refund terms are stated at checkout.</p></details>
     <details><summary>How much walking, really?</summary><p>3.6 km (2.3 mi) on mostly flat streets, with one climb toward El Morro. Cobblestone adoquines can be slippery when wet — wear shoes with grip. Every stop can also be played manually from anywhere if you need to rest.</p></details>
   </section>
 
   <section>
     <h2>Ready when you dock</h2>
     <div class="cta">
-      <a class="btn btn-primary" href="#" aria-disabled="true">Unlock the full tour — $5.99 · Coming soon</a>
+      <a class="btn btn-primary buy-btn" href="https://buy.stripe.com/bJe8wHezI1eg7vc4ZJ5J600">Unlock the full tour — $5.99</a>
       <a class="btn btn-ghost" href="/app">Preview the route</a>
     </div>
   </section>
@@ -131,5 +129,19 @@
 <footer>
   <p>OSJ Walking — a self-guided audio tour made in Puerto Rico. <a href="/app">Open the tour</a> · Route and narration © the tour author. Map data © OpenStreetMap contributors.</p>
 </footer>
+<!-- Analytics placeholders (no account yet): Umami/Plausible script + Meta Pixel go here when IDs exist. -->
+<script>
+(function(){try{
+ var p=new URLSearchParams(location.search);
+ var parts=['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return p.get(k)}).filter(Boolean);
+ var log=JSON.parse(localStorage.getItem('osj-funnel')||'[]');
+ log.push({event:'landing_view',ts:Date.now(),path:location.pathname,utm:Object.fromEntries([...p].filter(function(e){return e[0].startsWith('utm_')}))});
+ localStorage.setItem('osj-funnel',JSON.stringify(log.slice(-100)));
+ document.querySelectorAll('.buy-btn').forEach(function(a){
+   if(parts.length)a.href=a.href+'?client_reference_id='+encodeURIComponent(parts.join('-').replace(/[^A-Za-z0-9_-]/g,'-').slice(0,200));
+   a.addEventListener('click',function(){try{var l=JSON.parse(localStorage.getItem('osj-funnel')||'[]');l.push({event:'buy_click',data:{from:'landing'},ts:Date.now()});localStorage.setItem('osj-funnel',JSON.stringify(l.slice(-100)));}catch(e){} console.info('[funnel] buy_click landing');});
+ });
+}catch(e){}})();
+</script>
 </body>
 </html>
