@@ -154,11 +154,14 @@ function openStop(stop, { autoplay = false } = {}) {
   }
   preloadNextAudio(stop);
   $('stop-sheet').classList.remove('hidden');
+  $('stop-sheet').scrollTop = 0; // hero first, scroll for content
+  document.body.classList.add('sheet-open'); // hide HUD behind sheet
   if (autoplay && hasAudio) audio.play().catch(() => { /* autoplay policy: user taps play */ });
   map?.easeTo({ center: stop.coordinates, zoom: Math.max(map.getZoom(), 16.5) });
 }
 function closeStop() {
   $('stop-sheet').classList.add('hidden');
+  document.body.classList.remove('sheet-open'); // restore HUD
   $('stop-audio').pause();
   activeStop = null;
   refreshMarkers();
@@ -349,6 +352,13 @@ async function showDirections() {
   const from = currentPos || mockPos;
   info.classList.remove('hidden');
   if (!from) { info.textContent = 'Waiting for GPS…'; return; }
+  // Far from the tour: a walking route/time is absurd (e.g. 248 min) —
+  // just say how far away they are and where to head.
+  const straightM = distanceM(from, target.coordinates);
+  if (straightM > 3000) {
+    info.textContent = `You're ${(straightM / 1000).toFixed(1)} km from the tour start — head to ${target.content[lang]?.title || target.content.en.title} to start`;
+    return;
+  }
   if (!navigator.onLine) {
     info.textContent = `Offline — follow the dashed route to ${target.content[lang]?.title || target.content.en.title}`;
     return;
@@ -366,7 +376,9 @@ async function showDirections() {
     addOverlays();
     const mins = Math.max(1, Math.round(r.duration / 60));
     const dist = r.distance >= 1000 ? `${(r.distance / 1000).toFixed(1)} km` : `${Math.round(r.distance)} m`;
-    info.textContent = `→ ${target.content[lang]?.title || target.content.en.title} · ${dist} · ${mins} min walk`;
+    info.textContent = r.distance > 3000
+      ? `You're ${dist} from the tour start — head to ${target.content[lang]?.title || target.content.en.title} to start`
+      : `→ ${target.content[lang]?.title || target.content.en.title} · ${dist} · ${mins} min walk`;
     const coords = r.geometry.coordinates;
     const bounds = coords.reduce((b, c) => b.extend(c),
       new maplibregl.LngLatBounds(coords[0], coords[0]));

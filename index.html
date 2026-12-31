@@ -27,7 +27,7 @@
     </div>
 
     <!-- Directions HUD -->
-    <div class="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2">
+    <div id="directions-hud" class="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2">
       <div id="directions-info" class="bg-ceiba text-white rounded-full px-3 py-1.5 text-xs font-medium shadow hidden"></div>
       <button id="follow-btn" aria-label="Follow my location" aria-pressed="true" title="Follow my location" class="bg-terracotta text-white rounded-full w-11 h-11 shadow flex items-center justify-center active:scale-95 transition">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
@@ -38,20 +38,21 @@
     <!-- GPS status -->
     <div id="gps-status" class="fixed bottom-3 left-3 z-40 bg-paper/95 border border-niebla rounded-full px-3 py-1.5 text-xs shadow hidden"></div>
 
-    <!-- Stop Bottom Sheet -->
-    <div id="stop-sheet" class="fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-niebla rounded-t-2xl shadow-xl p-4 hidden max-h-[62dvh] overflow-y-auto">
-      <div class="flex items-start gap-3">
-        <img id="stop-img" src="" alt="" class="w-24 h-[72px] object-cover rounded-lg border border-niebla" />
-        <div class="flex-1 min-w-0">
-          <p id="stop-kicker" class="text-[11px] uppercase tracking-wider text-terracotta font-semibold"></p>
-          <h2 id="stop-title" class="font-bold text-lg leading-tight"></h2>
-          <p id="stop-subtitle" class="font-serif italic text-sm text-neutral-600 mb-2"></p>
-          <audio id="stop-audio" controls preload="none" class="w-full h-10"></audio>
-          <p id="audio-error" class="text-xs text-terracotta mt-1 hidden">Narration unavailable — check connection, or read the transcript below.</p>
-          <p id="audio-coming" class="text-xs text-neutral-500 mt-1 hidden"></p>
-        </div>
-        <button id="stop-close" aria-label="Close" class="text-2xl leading-none px-2 py-1 min-w-[44px] min-h-[44px]">×</button>
+    <!-- Stop Bottom Sheet: big hero illustration, scroll for content -->
+    <div id="stop-sheet" class="fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-niebla rounded-t-2xl shadow-xl hidden max-h-[85dvh] overflow-y-auto overscroll-contain">
+      <button id="stop-close" aria-label="Close" class="sticky top-3 float-right z-20 mr-3 -mb-14 text-2xl leading-none min-w-[44px] min-h-[44px] rounded-full bg-paper/90 shadow border border-niebla">×</button>
+      <div class="relative">
+        <img id="stop-img" src="" alt="" class="w-full h-[42dvh] min-h-[260px] object-cover block" />
+        <div class="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-1.5 rounded-full bg-ink/30" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-paper to-transparent" aria-hidden="true"></div>
       </div>
+      <div class="px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <p id="stop-kicker" class="text-[11px] uppercase tracking-wider text-terracotta font-semibold"></p>
+        <h2 id="stop-title" class="font-bold text-2xl leading-tight"></h2>
+        <p id="stop-subtitle" class="font-serif italic text-base text-neutral-600 mb-3"></p>
+        <audio id="stop-audio" controls preload="none" class="w-full h-10"></audio>
+        <p id="audio-error" class="text-xs text-terracotta mt-1 hidden">Narration unavailable — check connection, or read the transcript below.</p>
+        <p id="audio-coming" class="text-xs text-neutral-500 mt-1 hidden"></p>
       <div id="paywall" class="hidden mt-3 border border-niebla rounded-xl p-4 bg-white/60 text-center">
         <p class="text-2xl mb-1">🔒</p>
         <p class="font-bold">Unlock the full tour — <span id="paywall-price">$9</span></p>
@@ -69,6 +70,7 @@
         <button id="stop-prev" class="px-5 py-3 border border-ink rounded-full font-medium min-h-[48px] active:scale-95 transition">← Prev</button>
         <button id="stop-directions" class="px-4 py-3 bg-ceiba text-white rounded-full font-medium min-h-[48px] active:scale-95 transition">Directions</button>
         <button id="stop-next" class="px-5 py-3 bg-ink text-paper rounded-full font-medium min-h-[48px] active:scale-95 transition">Next stop →</button>
+      </div>
       </div>
     </div>
 

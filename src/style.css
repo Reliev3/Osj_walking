@@ -31,6 +31,11 @@ html, body { margin: 0; padding: 0; height: 100%; overscroll-behavior: none; }
   box-shadow: 0 0 0 2px rgba(26,26,26,.35), 0 1px 4px rgba(0,0,0,.4);
 }
 #follow-btn.off { background: #F0EDE6; color: #1A1A1A; border: 1px solid #D8D3C8; }
+/* Stop sheet open: HUD (directions banner/button, follow-me, GPS pill)
+   would overlap the sheet — hide it; inner hidden states are preserved
+   and restored as-is when the sheet closes. */
+body.sheet-open #directions-hud,
+body.sheet-open #gps-status { display: none !important; }
 
 .stop-marker.locked { background: #8A8578; }
 .stop-marker.locked::after {
