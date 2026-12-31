@@ -38,7 +38,7 @@ async function redeemCode(code, statusEl) {
       track('unlock_success');
       localStorage.setItem('osj-unlocked', '1');
       refreshMarkers(); renderOverlay(); updateImHere();
-      if (status) status.textContent = '✓ Unlocked — enjoy the full tour!';
+      if (status) status.textContent = 'Full tour unlocked';
       if (activeStop) openStop(activeStop);
       return true;
     }
@@ -117,8 +117,8 @@ function contentFor(stop) {
 let toastTimer = null;
 function showArrivalToast(stop) {
   const toast = $('arrival-toast');
-  toast.textContent = `✓ You've arrived: ${contentFor(stop).title}`;
-  toast.classList.remove('hidden');
+  toast.textContent = `You've arrived — ${contentFor(stop).title}`;
+  toast.classList.remove('hidden','toast-in'); void toast.offsetWidth; toast.classList.add('toast-in');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
   try { navigator.vibrate?.(200); } catch { /* unsupported */ }
@@ -184,10 +184,10 @@ function openStop(stop, { autoplay = false } = {}) {
   // Only EN narration is recorded so far; other languages show the
   // transcript with a note instead of a broken player.
   const hasAudio = lang === 'en' && !locked;
-  audio.classList.toggle('hidden', !hasAudio);
+  audio.classList.toggle('hidden', !hasAudio); $('player').classList.toggle('hidden', !hasAudio); $('player').classList.toggle('flex', hasAudio);
   const coming = $('audio-coming');
   coming.classList.toggle('hidden', hasAudio || locked);
-  if (!hasAudio) coming.textContent = `Audio in ${tour.languages[lang].label} coming soon — transcript below.`;
+  if (!hasAudio) coming.textContent = `Narration in ${tour.languages[lang].label} is in production. Full transcript below.`;
   audio.onerror = () => { if (hasAudio) $('audio-error').classList.remove('hidden'); };
   if (hasAudio && audio.dataset.src !== c.audio) {
     audio.dataset.src = c.audio;
@@ -195,7 +195,7 @@ function openStop(stop, { autoplay = false } = {}) {
     audio.src = c.audio;
   }
   preloadNextAudio(stop);
-  $('stop-sheet').classList.remove('hidden');
+  const sheet=$('stop-sheet'); sheet.classList.remove('hidden','sheet-in'); void sheet.offsetWidth; sheet.classList.add('sheet-in');
   $('stop-sheet').scrollTop = 0; // hero first, scroll for content
   document.body.classList.add('sheet-open'); // hide HUD behind sheet
   if (autoplay && hasAudio) audio.play().catch(() => { /* autoplay policy: user taps play */ });
@@ -578,7 +578,7 @@ function renderOverlay() {
       const div = document.createElement('div');
       const t = document.createElement('p');
       t.className = 'font-semibold text-sm leading-tight';
-      t.textContent = `${stop.order}. ${c.title} ${isLocked(stop) ? '🔒' : visited.has(stop.id) ? '✓' : ''}`;
+      t.textContent = `${stop.order}. ${c.title}${visited.has(stop.id) && !isLocked(stop) ? ' ✓' : ''}`; if(isLocked(stop)){const l=document.createElement('span');l.className='ml-2 text-[10px] uppercase tracking-wider text-neutral-500 font-bold';l.textContent='Locked';t.appendChild(l);}
       if (visited.has(stop.id) && !isLocked(stop)) li.classList.add('opacity-75');
       const sub = document.createElement('p');
       sub.className = 'font-serif italic text-xs text-neutral-600';
@@ -596,6 +596,8 @@ async function init() {
     const code = $('unlock-code').value.trim();
     if (code) redeemCode(code);
   });
+  const speeds=[1,1.25,1.5,0.75]; let speedIdx=0;
+  $('speed-btn').addEventListener('click',()=>{speedIdx=(speedIdx+1)%speeds.length;const r=speeds[speedIdx];$('stop-audio').playbackRate=r;$('speed-btn').textContent=r+'×';});
   $('overlay-redeem').addEventListener('click', () => {
     const code = $('overlay-code').value.trim();
     if (code) redeemCode(code, $('overlay-unlock-status'));

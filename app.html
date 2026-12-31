@@ -18,16 +18,16 @@
     <div id="start-overlay" class="fixed inset-0 z-50 overflow-y-auto bg-paper p-6 text-center">
       <div class="flex flex-col items-center max-w-md mx-auto py-4">
       <p class="font-serif italic text-ceiba mb-1">Viejo San Juan, Puerto Rico</p>
-      <h1 class="text-4xl font-bold tracking-tight mb-2">Old San Juan</h1>
+      <h1 class="font-serif text-5xl font-semibold tracking-tight mb-3">Old San Juan</h1>
       <img src="assets/illustrations/stop_04.webp" alt="Castillo San Felipe del Morro" class="w-full max-w-md h-44 object-cover rounded-2xl shadow mb-4" />
       <p class="text-sm text-neutral-600 mb-2 max-w-xs">10-stop self-guided GPS &amp; audio walk (~2.3 mi / 3.6 km, ~90 min with stops). <strong class="text-ceiba">GPS-triggered narration — audio starts when you arrive</strong> at each stop, and you can also play any stop anytime. Live map &amp; directions, works offline after first load. Narration in English; transcripts in English, Español, Français, Deutsch, Português.</p>
-      <p id="overlay-price" class="font-bold text-lg mb-4">Unlock the full tour — $5.99</p>
+      <p id="overlay-price" class="font-bold text-lg mb-4">Unlock the full tour — $5.99 + tax</p>
       <div id="lang-selector" class="flex flex-wrap justify-center gap-2 mb-6" role="radiogroup" aria-label="Language"></div>
       <button id="start-tour-btn" class="px-8 py-4 bg-terracotta text-white font-semibold rounded-full shadow-lg text-lg active:scale-95 transition min-h-[56px]">
         Start Walking Tour
       </button>
       <div id="overlay-unlock" class="w-full max-w-xs mt-4">
-        <a id="overlay-buy" href="#" class="hidden px-6 py-3 bg-terracotta text-white font-semibold rounded-full min-h-[48px]">Unlock full tour — $5.99</a>
+        <a id="overlay-buy" href="#" class="hidden px-6 py-3 bg-terracotta text-white font-semibold rounded-full min-h-[48px]">Unlock full tour — $5.99 + tax</a>
         <div class="flex gap-2 mt-2">
           <input id="overlay-code" type="text" placeholder="Have a code?" autocomplete="off" class="flex-1 border border-niebla rounded-full px-4 py-2.5 text-sm bg-white/70 min-h-[44px]" />
           <button id="overlay-redeem" class="px-5 py-2.5 bg-ink text-paper rounded-full font-medium min-h-[44px]">Redeem</button>
@@ -63,14 +63,17 @@
       </div>
       <div class="px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <p id="stop-kicker" class="text-[11px] uppercase tracking-wider text-terracotta font-semibold"></p>
-        <h2 id="stop-title" class="font-bold text-2xl leading-tight"></h2>
+        <h2 id="stop-title" class="font-serif font-semibold text-[28px] leading-tight tracking-tight"></h2>
         <p id="stop-subtitle" class="font-serif italic text-base text-neutral-600 mb-3"></p>
         <button id="im-here-btn" class="hidden w-full mb-3 px-5 py-3 bg-terracotta text-white font-semibold rounded-full min-h-[48px] active:scale-95 transition shadow">I’m here — play</button>
-        <audio id="stop-audio" controls preload="none" class="w-full h-10"></audio>
+        <div id="player" class="flex items-center gap-2">
+          <audio id="stop-audio" controls preload="none" class="flex-1 h-11 min-w-0"></audio>
+          <button id="speed-btn" aria-label="Playback speed" class="shrink-0 px-3 h-11 rounded-full border border-niebla bg-white/70 text-sm font-semibold active:scale-95 transition">1×</button>
+        </div>
         <p id="audio-error" class="text-xs text-terracotta mt-1 hidden">Narration unavailable — check connection, or read the transcript below.</p>
         <p id="audio-coming" class="text-xs text-neutral-500 mt-1 hidden"></p>
       <div id="paywall" class="hidden mt-3 border border-niebla rounded-xl p-4 bg-white/60 text-center">
-        <p class="text-2xl mb-1">🔒</p>
+        <svg class="mx-auto mb-2 text-terracotta" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         <p class="font-bold">Unlock the full tour — <span id="paywall-price">$5.99</span></p>
         <p class="text-sm text-neutral-600 mb-3">All 10 stops with GPS narration, illustrations and full transcripts.</p>
         <a id="paywall-buy" href="#" class="inline-block px-6 py-3 bg-terracotta text-white font-semibold rounded-full min-h-[48px]">Unlock full tour</a>

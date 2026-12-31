@@ -47,11 +47,23 @@ body.sheet-open #gps-status { display: none !important; }
   box-shadow: 0 1px 3px rgba(0,0,0,.35);
 }
 .stop-marker.locked { background: #8A8578; }
-.stop-marker.locked::after {
-  content: '🔒'; position: absolute; top: -8px; right: -8px;
-  font-size: 11px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4));
-}
 /* Must stay absolute (MapLibre marker positioning); relative puts markers
    in document flow and offsets them from their circle centers. Badges
    (::after) still anchor to it. */
 .stop-marker { position: absolute; }
+
+/* Premium polish batch 2026-12-31 */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a{transition:transform .16s ease,background-color .16s ease,opacity .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B85C38;outline-offset:2px}
+#stop-sheet.sheet-in{animation:sheetUp .38s cubic-bezier(.22,1,.36,1)}
+@keyframes sheetUp{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+#arrival-toast.toast-in{animation:toastIn .32s cubic-bezier(.22,1,.36,1)}
+@keyframes toastIn{from{transform:translate(-50%,-14px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+#stop-img{background:linear-gradient(100deg,#D8D3C8 40%,#E9E4D8 50%,#D8D3C8 60%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.stop-marker{transition:background-color .2s ease,box-shadow .2s ease}
+.stop-marker.locked::after{content:'';width:9px;height:9px;border-radius:9999px;background:#F0EDE6;border:2px solid #8A8578;top:-4px;right:-4px}
+audio{accent-color:#B85C38}
+#stop-transcript{font-size:16.5px;line-height:1.75}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

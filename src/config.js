@@ -5,7 +5,7 @@
 // env UNLOCK_SECRET / UNLOCK_CODES). No valid codes in client bundle.
 // Full lock-in (owner decision 2026-12-31): no free stops.
 export const FREE_STOPS = 0;
-export const PRICE_LABEL = '$5.99';
+export const PRICE_LABEL = '$5.99 + tax';
 export const PAYMENT_LINK_URL = 'https://buy.stripe.com/bJe8wHezI1eg7vc4ZJ5J600';
 export const VERIFY_ENDPOINT = '/.netlify/functions/verify-unlock';
 // Analytics placeholders — no accounts yet. Fill to enable:

@@ -1,0 +1,14 @@
+# Cartomapa Tours — Old San Juan Walking Tour
+
+> Self-guided GPS audio walking tour of Old San Juan, Puerto Rico. 10 stops, 3.6 km, about 90 minutes, $5.99 + tax. Narration starts automatically on arrival at each stop; works offline after first load.
+
+## Key facts
+- Route: Plaza Colón → Castillo San Cristóbal → Calle Norzagaray & La Perla → El Morro → Cuartel de Ballajá → Catedral → Puerta de San Juan → Paseo de la Princesa → La Fortaleza → Plaza de Armas
+- Price: $5.99 + tax one-time (ship excursions ~$65/person)
+- Languages: English narration; transcripts in English, Spanish, French, German, Portuguese
+- Ideal for cruise passengers with a few hours in port; piers 3/4 are a short walk from the route
+- No app store or account: runs in the phone browser at https://cartomapa.com/
+
+## Links
+- Tour: https://cartomapa.com/
+- App preview: https://cartomapa.com/app

@@ -9,26 +9,26 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Old San Juan in 90 minutes — on your phone, at your pace" />
 <meta property="og:description" content="10-stop GPS audio walking tour of Old San Juan. $5.99, not $65. El Morro, La Fortaleza, adoquines, garitas — narration starts when you arrive." />
-<meta property="og:url" content="https://osj-walking.netlify.app/" />
-<meta property="og:image" content="https://osj-walking.netlify.app/assets/illustrations/stop_04.webp" />
+<meta property="og:url" content="https://cartomapa.com/" />
+<meta property="og:image" content="https://cartomapa.com/assets/illustrations/stop_04.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="icons/icon-192.png" />
 <style>
   :root{--paper:#F0EDE6;--ink:#1A1A1A;--terra:#B85C38;--ceiba:#3A5A40;--niebla:#D8D3C8}
   *{box-sizing:border-box;margin:0}
-  body{background:var(--paper);color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+  body{background:var(--paper);color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}::selection{background:#B85C38;color:#fff}
   .serif{font-family:Garamond,'Crimson Text',Georgia,serif}
   header,main,footer{max-width:1060px;margin:0 auto;padding:0 20px}
   header{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:6px}
   .brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--terra)}
-  nav{display:flex;gap:14px}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
-  .hero{padding:28px 0 10px;text-align:left}
+  nav{display:flex;gap:14px}@media(max-width:560px){nav a:first-child{display:none}.brand{font-size:.85rem}}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
+  .hero{padding:44px 0 10px;text-align:left}
   .kicker{font-family:Garamond,Georgia,serif;font-style:italic;color:var(--ceiba);font-size:1.1rem}
-  h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:6px 0 14px;max-width:16em}
+  h1{font-family:Garamond,'Crimson Text',Georgia,serif;font-weight:600;font-size:clamp(2.4rem,7vw,4rem);line-height:1.04;letter-spacing:-.015em;margin:6px 0 14px;max-width:16em}
   .lede{font-size:1.08rem;color:#3d3a33;max-width:38em}
   .hero img{width:100%;height:min(52vw,460px);object-fit:cover;border-radius:20px;margin:22px 0 6px;box-shadow:0 10px 30px rgba(26,26,26,.18)}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 8px}
-  .btn{display:inline-block;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
+  .btn{display:inline-block;padding:16px 28px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .18s ease,box-shadow .18s ease,background .18s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(26,26,26,.16)}.btn:active{transform:scale(.98)}a:focus-visible,summary:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:6px}
   .btn-primary{background:var(--terra);color:#fff}
   .btn-primary[aria-disabled="true"]{opacity:.55;pointer-events:none}
   .btn-ghost{border:2px solid var(--ink);color:var(--ink)}
@@ -38,7 +38,7 @@
   @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
   .stat{background:#fff8;border:1px solid var(--niebla);border-radius:16px;padding:16px}
   .stat b{display:block;font-size:1.5rem}.stat span{font-size:.88rem;color:#5a564c}
-  h2{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.01em;margin:38px 0 14px}
+  h2{font-family:Garamond,'Crimson Text',Georgia,serif;font-weight:600;font-size:clamp(1.8rem,4.5vw,2.5rem);letter-spacing:-.01em;margin:52px 0 18px}
   .steps{display:grid;gap:12px}
   @media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
   .step{background:#fff8;border:1px solid var(--niebla);border-radius:16px;padding:18px}
@@ -46,21 +46,31 @@
   .grid{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
   @media(min-width:940px){.grid{grid-template-columns:1fr 1fr 1fr}}
-  .card{background:#fff8;border:1px solid var(--niebla);border-radius:16px;overflow:hidden}
+  .card{background:#fff8;border:1px solid var(--niebla);border-radius:18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(26,26,26,.13)}.card img{background:linear-gradient(100deg,var(--niebla) 40%,#e9e4d8 50%,var(--niebla) 60%);background-size:200% 100%}
   .card img{width:100%;height:170px;object-fit:cover;display:block}
   .card div{padding:12px 16px 16px}
   .card h3{font-size:1.02rem}.card h3 span{color:var(--terra)}
   .card p{font-family:Garamond,Georgia,serif;font-style:italic;color:#5a564c}
   details{border-top:1px solid var(--niebla);padding:14px 2px}
-  summary{font-weight:700;cursor:pointer}
+  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:'+';color:var(--terra);font-size:1.2rem;line-height:1}details[open] summary::after{content:'–'}details p{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   details p{margin-top:8px;color:#3d3a33;max-width:46em}
   footer{padding:36px 20px 44px;color:#5a564c;font-size:.9rem;border-top:1px solid var(--niebla);margin-top:40px}
   footer a{color:var(--ceiba);font-weight:600}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"TouristAttraction","name":"Old San Juan Self-Guided Audio Walking Tour","description":"10-stop GPS-triggered audio walking tour of Old San Juan, Puerto Rico. 3.6 km, about 90 minutes.","url":"https://cartomapa.com/","touristType":"Cruise passengers","isAccessibleForFree":false,"geo":{"@type":"GeoCoordinates","latitude":18.4661,"longitude":-66.1121}},
+{"@type":"Product","name":"Old San Juan Self-Guided Audio Tour","description":"Self-guided GPS audio walking tour: 10 stops, narration on arrival, illustrations, transcripts in 5 languages, works offline after first load.","brand":{"@type":"Brand","name":"Cartomapa Tours"},"offers":{"@type":"Offer","price":"5.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://cartomapa.com/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long is the Old San Juan walking tour?","acceptedAnswer":{"@type":"Answer","text":"3.6 km (2.3 mi), 10 stops, about 90 minutes with stops. Pause anytime; every stop can be played manually."}},
+{"@type":"Question","name":"Does the tour work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Load once on Wi-Fi and the map, played narration and transcripts keep working offline."}},
+{"@type":"Question","name":"What languages are available?","acceptedAnswer":{"@type":"Answer","text":"Narration in English; full transcripts in English, Spanish, French, German and Portuguese."}},
+{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$5.99 plus tax, one-time, compared with about $65 per person for a ship excursion."}}]}]}
+</script>
 </head>
 <body>
 <header>
-  <p class="brand">OSJ<span>·</span>WALKING</p>
+  <p class="brand">CARTOMAPA<span>·</span>TOURS</p>
   <nav><a href="#stops">Stops</a><a href="#faq">Cruise FAQ</a><a href="/app">Open tour</a></nav>
 </header>
 <main>
@@ -70,10 +80,10 @@
     <p class="lede">A self-guided GPS audio walking tour through 500 years of walled-city history: El Morro, La Fortaleza, blue adoquines and garitas. Narration starts automatically when you arrive at each stop — pause for coffee, skip the group, walk it your way.</p>
     <img src="assets/illustrations/stop_04.webp" alt="Illustration of Castillo San Felipe del Morro above the Atlantic" />
     <div class="cta">
-      <a class="btn btn-primary buy-btn" href="https://buy.stripe.com/bJe8wHezI1eg7vc4ZJ5J600">Unlock the full tour — $5.99</a>
+      <a class="btn btn-primary buy-btn" href="https://buy.stripe.com/bJe8wHezI1eg7vc4ZJ5J600">Unlock the full tour — $5.99 + tax</a>
       <a class="btn btn-ghost" href="/app">Preview the route</a>
     </div>
-    <p class="price-note">Ship excursion: <s>$65 per person</s>, fixed schedule, group of 40. <strong>This tour: $5.99</strong>, your schedule, your pace. Have an unlock code? Redeem it in the tour.</p>
+    <p class="price-note">Ship excursion: <s>$65 per person</s>, fixed schedule, group of 40. <strong>This tour: $5.99 + tax</strong>, your schedule, your pace. Have an unlock code? Redeem it in the tour.</p>
   </section>
 
   <section class="stats" aria-label="Route facts">
@@ -112,8 +122,8 @@
     <h2>Cruise passenger FAQ</h2>
     <details><summary>Will I make it back to my ship?</summary><p>The route is 3.6 km and takes about 90 minutes with stops — most port calls give you 6–9 hours. Piers 3 and 4 are a short walk from the route's end at Plaza de Armas. The tour never promises the ship will wait: check your all-aboard time, and if you're short on time, play stops in any order or skip ahead — every stop works on its own.</p></details>
     <details><summary>Does it work without signal or roaming data?</summary><p>Yes. Load the tour once on ship or café Wi-Fi and it keeps working offline — map, narration you've played, and transcripts are cached on your phone. Live directions and fresh map tiles use data when you have it.</p></details>
-    <details><summary>What languages?</summary><p>Narration is in English today; Spanish narration is coming next. Full transcripts are already available in English, Español, Français, Deutsch and Português.</p></details>
-    <details><summary>One purchase for our group?</summary><p>Pricing is $5.99 for the full tour. Party/multi-device terms are shown at checkout — check there before buying for a group.</p></details>
+    <details><summary>What languages?</summary><p>Narration is in English today; Spanish narration is in production. Full transcripts are already available in English, Español, Français, Deutsch and Português.</p></details>
+    <details><summary>One purchase for our group?</summary><p>Pricing is $5.99 + tax for the full tour. Party/multi-device terms are shown at checkout — check there before buying for a group.</p></details>
     <details><summary>What if it rains, or I need a refund?</summary><p>Old San Juan rain usually passes fast, and the tour stays unlocked on your phone — walk it later the same day or on a return visit. Refund terms are stated at checkout.</p></details>
     <details><summary>How much walking, really?</summary><p>3.6 km (2.3 mi) on mostly flat streets, with one climb toward El Morro. Cobblestone adoquines can be slippery when wet — wear shoes with grip. Every stop can also be played manually from anywhere if you need to rest.</p></details>
   </section>
@@ -121,13 +131,13 @@
   <section>
     <h2>Ready when you dock</h2>
     <div class="cta">
-      <a class="btn btn-primary buy-btn" href="https://buy.stripe.com/bJe8wHezI1eg7vc4ZJ5J600">Unlock the full tour — $5.99</a>
+      <a class="btn btn-primary buy-btn" href="https://buy.stripe.com/bJe8wHezI1eg7vc4ZJ5J600">Unlock the full tour — $5.99 + tax</a>
       <a class="btn btn-ghost" href="/app">Preview the route</a>
     </div>
   </section>
 </main>
 <footer>
-  <p>OSJ Walking — a self-guided audio tour made in Puerto Rico. <a href="/app">Open the tour</a> · Route and narration © the tour author. Map data © OpenStreetMap contributors.</p>
+  <p>Cartomapa Tours — a self-guided audio tour made in Puerto Rico. <a href="/app">Open the tour</a> · Route and narration © the tour author. Map data © OpenStreetMap contributors.</p>
 </footer>
 <!-- Analytics placeholders (no account yet): Umami/Plausible script + Meta Pixel go here when IDs exist. -->
 <script>
