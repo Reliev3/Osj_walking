@@ -31,3 +31,11 @@ Compliance: no "ship will wait" claims, price $5.99 clear, landing matches ad.
 
 ## Sequence
 Stripe link ✓ → wiring deploy ✓ → owner sets redirect + test purchase → ad creative approval → $15 test launch (owner approves spend + ad account payment).
+
+## Email unlock delivery (built Dec 31, 2026)
+netlify/functions/stripe-webhook.cjs: verifies Stripe signature, mints per-buyer OSJ1 token, emails unlock link via Resend from tours@cartomapa.com, reply-to owner Gmail. Env: STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, UNLOCK_SECRET (set), FROM_EMAIL, REPLY_TO.
+Owner steps remaining:
+1. Resend: add domain cartomapa.com, add shown DNS records at GoDaddy (DKIM TXT/CNAME, SPF MX+TXT on send subdomain), wait Verified. Create API key, give via secure entry -> Muse sets RESEND_API_KEY Netlify env.
+2. Stripe Dashboard > Developers > Webhooks > Add endpoint: https://cartomapa.com/.netlify/functions/stripe-webhook , event checkout.session.completed only. Copy signing secret whsec_... via secure entry -> Muse sets STRIPE_WEBHOOK_SECRET Netlify env.
+3. Env changes need redeploy to activate functions (batch, 15 credits).
+4. Test purchase $5.99: redirect unlock + email arrives, link unlocks second browser.
