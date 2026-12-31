@@ -16,4 +16,4 @@ As quatro estátuas de mármore ao redor da fonte representam as estações: pri
 
 A prefeitura foi construída em etapas, de 1604 a 1789, e sua fachada, concluída na década de 1840, imita a prefeitura de Madri. Dentro da sua Sala Capitular, a história virou duas vezes: em 1812, Ramón Power y Giralt foi proclamado representante de Porto Rico nas Cortes espanholas e, em 1873, a abolição da escravatura em Porto Rico foi assinada ali. A praça lá fora é para café e pombos; a sala lá em cima mudou vidas.
 
-Nossa última parada fica a oeste, descendo a Calle Fortaleza em direção à baía: a residência oficial executiva mais antiga das Américas.
+É aqui que nosso passeio termina. Agradecemos por caminhar pela Velha San Juan conosco. Sem pressa — os adoquines são pacientes, e esta cidade também.

@@ -17,4 +17,4 @@ The four marble statues around the fountain represent the seasons: spring, summe
 
 City hall was built in stages from 1604 to 1789, and its facade, completed in the 1840s, imitates Madrid's city hall. Inside its Sala Capitular, history turned twice: in 1812 Ramón Power y Giralt was proclaimed Puerto Rico's representative to the Spanish Cortes, and in 1873 the abolition of slavery in Puerto Rico was signed there. The square outside is for coffee and pigeons; the room upstairs changed lives.
 
-Our final stop is west, down Calle Fortaleza toward the bay: the oldest executive mansion in the Americas.
+This is where our walk ends. Gracias for walking Old San Juan with us. Take your time — the adoquines are patient, and so is this city.

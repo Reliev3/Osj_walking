@@ -16,4 +16,4 @@ Die vier Marmorstatuen rund um den Brunnen stellen die Jahreszeiten dar: Frühli
 
 Das Rathaus wurde in Etappen von 1604 bis 1789 gebaut, und seine Fassade, fertiggestellt in den 1840er-Jahren, ahmt das Rathaus von Madrid nach. In seiner Sala Capitular wendete sich die Geschichte zweimal: 1812 wurde Ramón Power y Giralt zum Vertreter Puerto Ricos bei den spanischen Cortes proklamiert, und 1873 wurde dort die Abschaffung der Sklaverei in Puerto Rico unterzeichnet. Der Platz draußen ist für Kaffee und Tauben da; der Raum im Obergeschoss veränderte Leben.
 
-Unsere letzte Station liegt im Westen, die Calle Fortaleza hinunter in Richtung Bucht: die älteste Regierungsresidenz Amerikas.
+Hier endet unser Rundgang. Gracias, dass Sie mit uns durch Alt-San Juan gegangen sind. Lassen Sie sich Zeit – die adoquines sind geduldig, und diese Stadt ist es auch.

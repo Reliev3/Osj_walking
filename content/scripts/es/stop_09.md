@@ -16,4 +16,4 @@ Las cuatro estatuas de mármol alrededor de la fuente representan las estaciones
 
 La Alcaldía se construyó por etapas entre 1604 y 1789, y su fachada, completada en la década de 1840, imita la del ayuntamiento de Madrid. Dentro de su Sala Capitular, la historia giró dos veces: en 1812, Ramón Power y Giralt fue proclamado representante de Puerto Rico ante las Cortes españolas, y en 1873 se firmó allí la abolición de la esclavitud en Puerto Rico. La plaza de afuera es para el café y las palomas; la sala de arriba cambió vidas.
 
-Nuestra última parada está al oeste, bajando por la Calle Fortaleza hacia la bahía: la mansión ejecutiva más antigua de América.
+Aquí termina nuestro recorrido. Gracias por caminar el Viejo San Juan con nosotros. Tómese su tiempo: los adoquines son pacientes, y esta ciudad también.

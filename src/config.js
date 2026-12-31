@@ -6,6 +6,6 @@
 // (netlify/functions/verify-unlock.cjs, env UNLOCK_CODES / UNLOCK_SECRET).
 // Full lock-in (owner decision 2026-12-31): no free stops.
 export const FREE_STOPS = 0;
-export const PRICE_LABEL = '$9';
+export const PRICE_LABEL = '$5.99';
 export const PAYMENT_LINK_URL = '';
 export const VERIFY_ENDPOINT = '/.netlify/functions/verify-unlock';

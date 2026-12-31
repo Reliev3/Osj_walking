@@ -1,110 +1,135 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#F0EDE6" />
-    <title>Old San Juan Walking Tour — 10-Stop GPS Audio Guide</title>
-    <meta name="description" content="Self-guided Old San Juan walking tour: 10 stops, GPS-triggered narration, illustrations and transcripts in 5 languages. ~4.7 km, ~90 minutes. Unlock the full tour for $9." />
-  </head>
-  <body class="bg-paper text-ink overflow-hidden select-none font-sans">
-    <div id="map" class="w-screen h-[100dvh]"></div>
-
-    <!-- Offline / cache status pill -->
-    <div id="cache-status" class="fixed top-3 left-3 z-40 bg-paper/95 border border-niebla rounded-full px-3 py-1.5 text-xs font-medium shadow hidden"></div>
-    <div id="offline-banner" class="fixed top-3 right-3 z-40 bg-ink text-paper rounded-full px-3 py-1.5 text-xs font-medium shadow hidden">Offline — cached tour</div>
-
-    <!-- Start Overlay (iOS Audio Unlock Target) -->
-    <div id="start-overlay" class="fixed inset-0 z-50 overflow-y-auto bg-paper p-6 text-center">
-      <div class="flex flex-col items-center max-w-md mx-auto py-4">
-      <p class="font-serif italic text-ceiba mb-1">Viejo San Juan, Puerto Rico</p>
-      <h1 class="text-4xl font-bold tracking-tight mb-2">Old San Juan</h1>
-      <img src="assets/illustrations/stop_04.webp" alt="Castillo San Felipe del Morro" class="w-full max-w-md h-44 object-cover rounded-2xl shadow mb-4" />
-      <p class="text-sm text-neutral-600 mb-2 max-w-xs">10-stop self-guided GPS &amp; audio walk (~2.5 mi / 4.0 km, ~90 min with stops). <strong class="text-ceiba">GPS-triggered narration — audio starts when you arrive</strong> at each stop, and you can also play any stop anytime. Live map &amp; directions, works offline after first load. Narration in English; transcripts in English, Español, Français, Deutsch, Português.</p>
-      <p id="overlay-price" class="font-bold text-lg mb-4">Unlock the full tour — $9</p>
-      <div id="lang-selector" class="flex flex-wrap justify-center gap-2 mb-6" role="radiogroup" aria-label="Language"></div>
-      <button id="start-tour-btn" class="px-8 py-4 bg-terracotta text-white font-semibold rounded-full shadow-lg text-lg active:scale-95 transition min-h-[56px]">
-        Start Walking Tour
-      </button>
-      <div id="overlay-unlock" class="w-full max-w-xs mt-4">
-        <a id="overlay-buy" href="#" class="hidden px-6 py-3 bg-terracotta text-white font-semibold rounded-full min-h-[48px]">Unlock full tour — $9</a>
-        <div class="flex gap-2 mt-2">
-          <input id="overlay-code" type="text" placeholder="Have a code?" autocomplete="off" class="flex-1 border border-niebla rounded-full px-4 py-2.5 text-sm bg-white/70 min-h-[44px]" />
-          <button id="overlay-redeem" class="px-5 py-2.5 bg-ink text-paper rounded-full font-medium min-h-[44px]">Redeem</button>
-        </div>
-        <p id="overlay-unlock-status" class="text-xs mt-2 text-neutral-500"></p>
-      </div>
-      <ol id="overlay-stops" class="w-full max-w-md text-left mt-6 space-y-2"></ol>
-      <p id="start-cache-note" class="text-xs text-neutral-500 mt-4"></p>
-      <button id="reset-progress-btn" class="text-xs text-neutral-500 underline mt-2 hidden">Reset visited stops</button>
-      </div>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#F0EDE6" />
+<title>Old San Juan Walking Tour — 90-Minute GPS Audio Guide for $5.99</title>
+<meta name="description" content="Self-guided Old San Juan walking tour on your phone: 10 stops, GPS-triggered narration, illustrations, transcripts in 5 languages. 3.6 km, ~90 minutes, $5.99 — not the $65 ship tour. Works offline after first load." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Old San Juan in 90 minutes — on your phone, at your pace" />
+<meta property="og:description" content="10-stop GPS audio walking tour of Old San Juan. $5.99, not $65. El Morro, La Fortaleza, adoquines, garitas — narration starts when you arrive." />
+<meta property="og:url" content="https://osj-walking.netlify.app/" />
+<meta property="og:image" content="https://osj-walking.netlify.app/assets/illustrations/stop_04.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="icons/icon-192.png" />
+<style>
+  :root{--paper:#F0EDE6;--ink:#1A1A1A;--terra:#B85C38;--ceiba:#3A5A40;--niebla:#D8D3C8}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:Inter,Helvetica,Arial,sans-serif;line-height:1.55}
+  .serif{font-family:Garamond,'Crimson Text',Georgia,serif}
+  header,main,footer{max-width:1060px;margin:0 auto;padding:0 20px}
+  header{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:6px}
+  .brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--terra)}
+  nav{display:flex;gap:14px}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
+  .hero{padding:28px 0 10px;text-align:left}
+  .kicker{font-family:Garamond,Georgia,serif;font-style:italic;color:var(--ceiba);font-size:1.1rem}
+  h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:6px 0 14px;max-width:16em}
+  .lede{font-size:1.08rem;color:#3d3a33;max-width:38em}
+  .hero img{width:100%;height:min(52vw,460px);object-fit:cover;border-radius:20px;margin:22px 0 6px;box-shadow:0 10px 30px rgba(26,26,26,.18)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 8px}
+  .btn{display:inline-block;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary[aria-disabled="true"]{opacity:.55;pointer-events:none}
+  .btn-ghost{border:2px solid var(--ink);color:var(--ink)}
+  .price-note{font-size:.92rem;color:#5a564c}
+  .price-note strong{color:var(--ceiba)}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:30px 0}
+  @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:#fff8;border:1px solid var(--niebla);border-radius:16px;padding:16px}
+  .stat b{display:block;font-size:1.5rem}.stat span{font-size:.88rem;color:#5a564c}
+  h2{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.01em;margin:38px 0 14px}
+  .steps{display:grid;gap:12px}
+  @media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:#fff8;border:1px solid var(--niebla);border-radius:16px;padding:18px}
+  .step b.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--ceiba);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:940px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:#fff8;border:1px solid var(--niebla);border-radius:16px;overflow:hidden}
+  .card img{width:100%;height:170px;object-fit:cover;display:block}
+  .card div{padding:12px 16px 16px}
+  .card h3{font-size:1.02rem}.card h3 span{color:var(--terra)}
+  .card p{font-family:Garamond,Georgia,serif;font-style:italic;color:#5a564c}
+  details{border-top:1px solid var(--niebla);padding:14px 2px}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin-top:8px;color:#3d3a33;max-width:46em}
+  footer{padding:36px 20px 44px;color:#5a564c;font-size:.9rem;border-top:1px solid var(--niebla);margin-top:40px}
+  footer a{color:var(--ceiba);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">OSJ<span>·</span>WALKING</p>
+  <nav><a href="#stops">Stops</a><a href="#faq">Cruise FAQ</a><a href="/app">Open tour</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="kicker">Viejo San Juan, Puerto Rico</p>
+    <h1>Old San Juan in 90 minutes — on your phone, at your pace</h1>
+    <p class="lede">A self-guided GPS audio walking tour through 500 years of walled-city history: El Morro, La Fortaleza, blue adoquines and garitas. Narration starts automatically when you arrive at each stop — pause for coffee, skip the group, walk it your way.</p>
+    <img src="assets/illustrations/stop_04.webp" alt="Illustration of Castillo San Felipe del Morro above the Atlantic" />
+    <div class="cta">
+      <!-- Buy state mirrors PAYMENT_LINK_URL in src/config.js: empty = Coming soon.
+           When a payment link exists, point this href at it and drop aria-disabled. -->
+      <a class="btn btn-primary" href="#" aria-disabled="true">Unlock the full tour — $5.99 · Coming soon</a>
+      <a class="btn btn-ghost" href="/app">Preview the route</a>
     </div>
+    <p class="price-note">Ship excursion: <s>$65 per person</s>, fixed schedule, group of 40. <strong>This tour: $5.99</strong>, your schedule, your pace. Have an unlock code? Redeem it in the tour.</p>
+  </section>
 
-    <!-- Directions HUD -->
-    <div id="directions-hud" class="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2">
-      <div id="directions-info" class="bg-ceiba text-white rounded-full px-3 py-1.5 text-xs font-medium shadow hidden"></div>
-      <button id="follow-btn" aria-label="Follow my location" aria-pressed="true" title="Follow my location" class="bg-terracotta text-white rounded-full w-11 h-11 shadow flex items-center justify-center active:scale-95 transition">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-      </button>
-      <button id="im-here-hud" class="bg-terracotta text-white rounded-full px-4 py-2.5 text-sm font-semibold shadow min-h-[44px] active:scale-95 transition hidden">I’m here — play</button>
-      <button id="directions-btn" class="bg-ceiba text-white rounded-full px-4 py-2.5 text-sm font-semibold shadow min-h-[44px] active:scale-95 transition hidden">Directions to next stop</button>
+  <section class="stats" aria-label="Route facts">
+    <div class="stat"><b>10</b><span>stops, Plaza Colón to Plaza de Armas</span></div>
+    <div class="stat"><b>3.6 km</b><span>street-snapped walking route (2.3 mi)</span></div>
+    <div class="stat"><b>~90 min</b><span>with stops; pause anytime</span></div>
+    <div class="stat"><b>5</b><span>languages — EN narration, ES/FR/DE/PT transcripts</span></div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b class="num">1</b><h3>Scan &amp; unlock</h3><p>Open the tour on your phone — no app store, no account. Pay once, redeem your unlock code, and the full tour is yours.</p></div>
+      <div class="step"><b class="num">2</b><h3>Walk the route</h3><p>Follow the live map from Plaza Colón along the northern wall to El Morro, then back through the old city. Live directions to the next stop included.</p></div>
+      <div class="step"><b class="num">3</b><h3>Listen on arrival</h3><p>GPS-triggered narration starts when you reach each stop's circle — hands-free. You can also play any stop anytime, and read full transcripts in 5 languages.</p></div>
     </div>
+  </section>
 
-    <!-- GPS status -->
-    <div id="gps-status" class="fixed bottom-3 left-3 z-40 bg-paper/95 border border-niebla rounded-full px-3 py-1.5 text-xs shadow hidden"></div>
-
-    <!-- Stop Bottom Sheet: big hero illustration, scroll for content -->
-    <div id="stop-sheet" class="fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-niebla rounded-t-2xl shadow-xl hidden max-h-[85dvh] overflow-y-auto overscroll-contain">
-      <button id="stop-close" aria-label="Close" class="sticky top-3 float-right z-20 mr-3 -mb-14 text-2xl leading-none min-w-[44px] min-h-[44px] rounded-full bg-paper/90 shadow border border-niebla">×</button>
-      <div class="relative">
-        <img id="stop-img" src="" alt="" class="w-full h-[42dvh] min-h-[260px] object-cover block" />
-        <div class="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-1.5 rounded-full bg-ink/30" aria-hidden="true"></div>
-        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-paper to-transparent" aria-hidden="true"></div>
-      </div>
-      <div class="px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <p id="stop-kicker" class="text-[11px] uppercase tracking-wider text-terracotta font-semibold"></p>
-        <h2 id="stop-title" class="font-bold text-2xl leading-tight"></h2>
-        <p id="stop-subtitle" class="font-serif italic text-base text-neutral-600 mb-3"></p>
-        <button id="im-here-btn" class="hidden w-full mb-3 px-5 py-3 bg-terracotta text-white font-semibold rounded-full min-h-[48px] active:scale-95 transition shadow">I’m here — play</button>
-        <audio id="stop-audio" controls preload="none" class="w-full h-10"></audio>
-        <p id="audio-error" class="text-xs text-terracotta mt-1 hidden">Narration unavailable — check connection, or read the transcript below.</p>
-        <p id="audio-coming" class="text-xs text-neutral-500 mt-1 hidden"></p>
-      <div id="paywall" class="hidden mt-3 border border-niebla rounded-xl p-4 bg-white/60 text-center">
-        <p class="text-2xl mb-1">🔒</p>
-        <p class="font-bold">Unlock the full tour — <span id="paywall-price">$9</span></p>
-        <p class="text-sm text-neutral-600 mb-3">All 10 stops with GPS narration, illustrations and full transcripts.</p>
-        <a id="paywall-buy" href="#" class="inline-block px-6 py-3 bg-terracotta text-white font-semibold rounded-full min-h-[48px]">Unlock full tour</a>
-        <div class="flex gap-2 mt-3">
-          <input id="unlock-code" type="text" placeholder="Have a code?" autocomplete="off"
-            class="flex-1 border border-niebla rounded-full px-4 py-2.5 text-sm bg-paper min-h-[44px]" />
-          <button id="unlock-redeem" class="px-5 py-2.5 bg-ink text-paper rounded-full font-medium min-h-[44px]">Redeem</button>
-        </div>
-        <p id="unlock-status" class="text-xs mt-2 text-neutral-500"></p>
-      </div>
-      <p id="stop-transcript" class="font-serif text-[15px] leading-relaxed mt-3 whitespace-pre-line"></p>
-      <div class="flex justify-between mt-4">
-        <button id="stop-prev" class="px-5 py-3 border border-ink rounded-full font-medium min-h-[48px] active:scale-95 transition">← Prev</button>
-        <button id="stop-directions" class="px-4 py-3 bg-ceiba text-white rounded-full font-medium min-h-[48px] active:scale-95 transition">Directions</button>
-        <button id="stop-next" class="px-5 py-3 bg-ink text-paper rounded-full font-medium min-h-[48px] active:scale-95 transition">Next stop →</button>
-      </div>
-      </div>
+  <section id="stops">
+    <h2>The 10 stops</h2>
+    <div class="grid">
+      <article class="card"><img src="assets/illustrations/stop_01.webp" alt="Plaza Colón illustration" loading="lazy" /><div><h3><span>1.</span> Plaza Colón</h3><p>Gateway to the Walled City</p></div></article>
+      <article class="card"><img src="assets/illustrations/stop_02.webp" alt="Castillo San Cristóbal illustration" loading="lazy" /><div><h3><span>2.</span> Castillo San Cristóbal</h3><p>Eastern Land Defense</p></div></article>
+      <article class="card"><img src="assets/illustrations/stop_03.webp" alt="Calle Norzagaray and La Perla illustration" loading="lazy" /><div><h3><span>3.</span> Calle Norzagaray &amp; La Perla</h3><p>Along the Northern Wall</p></div></article>
+      <article class="card"><img src="assets/illustrations/stop_04.webp" alt="Castillo San Felipe del Morro illustration" loading="lazy" /><div><h3><span>4.</span> Castillo San Felipe del Morro</h3><p>Six Levels Above the Atlantic</p></div></article>
+      <article class="card"><img src="assets/illustrations/stop_05.webp" alt="Cuartel de Ballajá illustration" loading="lazy" /><div><h3><span>5.</span> Cuartel de Ballajá</h3><p>Courtyard of the Barracks</p></div></article>
+      <article class="card"><img src="assets/illustrations/stop_06.webp" alt="Catedral de San Juan Bautista illustration" loading="lazy" /><div><h3><span>6.</span> Catedral de San Juan Bautista</h3><p>Gothic Vaults &amp; Blue Cobblestones</p></div></article>
+      <article class="card"><img src="assets/illustrations/stop_07.webp" alt="Puerta de San Juan illustration" loading="lazy" /><div><h3><span>7.</span> Puerta de San Juan</h3><p>The Last Standing Sea Gate</p></div></article>
+      <article class="card"><img src="assets/illustrations/stop_08.webp" alt="Paseo de la Princesa illustration" loading="lazy" /><div><h3><span>8.</span> Paseo de la Princesa</h3><p>Bayfront Promenade &amp; Raíces Fountain</p></div></article>
+      <article class="card"><img src="assets/illustrations/stop_10.webp" alt="La Fortaleza illustration" loading="lazy" /><div><h3><span>9.</span> La Fortaleza</h3><p>Oldest Executive Mansion in the Americas</p></div></article>
+      <article class="card"><img src="assets/illustrations/stop_09.webp" alt="Plaza de Armas illustration" loading="lazy" /><div><h3><span>10.</span> Plaza de Armas</h3><p>Civic Heart of Old San Juan</p></div></article>
     </div>
+  </section>
 
-    <!-- Arrival toast (geofence trigger feedback) -->
-    <div id="arrival-toast" role="status" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] bg-ceiba text-white rounded-full px-5 py-3 text-sm font-semibold shadow-xl hidden max-w-[92vw] text-center"></div>
+  <section id="faq">
+    <h2>Cruise passenger FAQ</h2>
+    <details><summary>Will I make it back to my ship?</summary><p>The route is 3.6 km and takes about 90 minutes with stops — most port calls give you 6–9 hours. Piers 3 and 4 are a short walk from the route's end at Plaza de Armas. The tour never promises the ship will wait: check your all-aboard time, and if you're short on time, play stops in any order or skip ahead — every stop works on its own.</p></details>
+    <details><summary>Does it work without signal or roaming data?</summary><p>Yes. Load the tour once on ship or café Wi-Fi and it keeps working offline — map, narration you've played, and transcripts are cached on your phone. Live directions and fresh map tiles use data when you have it.</p></details>
+    <details><summary>What languages?</summary><p>Narration is in English today; Spanish narration is coming next. Full transcripts are already available in English, Español, Français, Deutsch and Português.</p></details>
+    <details><summary>One purchase for our group?</summary><p>Pricing is $5.99 for the full tour. Party/multi-device terms will be confirmed at checkout when sales open — check there before buying for a group.</p></details>
+    <details><summary>What if it rains, or I need a refund?</summary><p>Old San Juan rain usually passes fast, and the tour stays unlocked on your phone — walk it later the same day or on a return visit. Refund terms will be stated at checkout when sales open.</p></details>
+    <details><summary>How much walking, really?</summary><p>3.6 km (2.3 mi) on mostly flat streets, with one climb toward El Morro. Cobblestone adoquines can be slippery when wet — wear shoes with grip. Every stop can also be played manually from anywhere if you need to rest.</p></details>
+  </section>
 
-    <!-- Mock-GPS dev harness (?dev=1) -->
-    <div id="dev-overlay" class="fixed top-14 right-3 z-50 bg-ink text-paper rounded-xl shadow-xl p-3 w-64 hidden">
-      <p class="text-xs font-bold mb-2">MOCK GPS (dev)</p>
-      <input id="dev-slider" type="range" min="0" max="1000" value="0" class="w-full" />
-      <div class="flex gap-2 mt-2">
-        <button id="dev-play" class="flex-1 bg-terracotta rounded-full py-2 text-sm font-medium">▶ Walk</button>
-        <button id="dev-reset" class="flex-1 border border-paper/40 rounded-full py-2 text-sm">Reset</button>
-      </div>
-      <p id="dev-readout" class="text-[11px] mt-2 font-mono break-all"></p>
-      <p class="text-[11px] mt-1 text-paper/70">Or tap the map to drop the mock position.</p>
+  <section>
+    <h2>Ready when you dock</h2>
+    <div class="cta">
+      <a class="btn btn-primary" href="#" aria-disabled="true">Unlock the full tour — $5.99 · Coming soon</a>
+      <a class="btn btn-ghost" href="/app">Preview the route</a>
     </div>
-
-    <script type="module" src="/src/main.js"></script>
-  </body>
+  </section>
+</main>
+<footer>
+  <p>OSJ Walking — a self-guided audio tour made in Puerto Rico. <a href="/app">Open the tour</a> · Route and narration © the tour author. Map data © OpenStreetMap contributors.</p>
+</footer>
+</body>
 </html>

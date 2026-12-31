@@ -2,10 +2,17 @@
   command = "npm run build"
   publish = "dist"
 
-# SPA fallback (app is a single page; also lets deep links load the shell)
+# Marketing landing at /, tour app at /app (app.html). Existing QR/link to /
+# lands on marketing; unlock localStorage is same-origin, preserved.
+[[redirects]]
+  from = "/app"
+  to = "/app.html"
+  status = 200
+
+# SPA fallback for app deep links
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/app.html"
   status = 200
 
 # Service worker must never be cached by the CDN/browser HTTP cache,

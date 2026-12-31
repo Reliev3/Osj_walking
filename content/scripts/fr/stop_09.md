@@ -16,4 +16,4 @@ Les quatre statues de marbre autour de la fontaine représentent les saisons : l
 
 L'hôtel de ville a été construit par étapes de 1604 à 1789, et sa façade, achevée dans les années 1840, imite celle de l'hôtel de ville de Madrid. Dans sa Sala Capitular, l'histoire a tourné deux fois : en 1812, Ramón Power y Giralt y a été proclamé représentant de Porto Rico aux Cortes espagnoles, et en 1873, l'abolition de l'esclavage à Porto Rico y a été signée. La place dehors est pour le café et les pigeons ; la salle à l'étage a changé des vies.
 
-Notre dernier arrêt est à l'ouest, en descendant Calle Fortaleza vers la baie : la plus ancienne résidence de gouvernement des Amériques.
+C'est ici que notre promenade se termine. Gracias d'avoir parcouru le vieux San Juan avec nous. Prenez votre temps — les adoquines sont patients, et cette ville aussi.

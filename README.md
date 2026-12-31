@@ -1,8 +1,11 @@
 # Old San Juan Walking Tour (online-first PWA)
 
 Mobile-first, online-first with offline fallback, self-guided GPS + audio walking tour of Old San Juan:
-10-stop classic route (~4.0 km / 2.5 mi street-snapped walking route, ~90 min with stops), narration in EN/ES/FR/DE/PT.
+10-stop classic route (~3.6 km / 2.3 mi street-snapped walking route, ~90 min with stops), narration in EN/ES/FR/DE/PT.
 Static Vite PWA + one Netlify Function (unlock-code verification). No live TTS/image APIs on the client.
+Marketing landing at `/` (`index.html`, static/SEO), tour app at `/app` (`app.html`,
+PWA start_url; same origin so unlock localStorage carries over). Buy CTA on the
+landing mirrors `PAYMENT_LINK_URL` in `src/config.js` (empty = Coming soon).
 
 ## Quick start
 
@@ -41,10 +44,14 @@ npm run preview
 - **Offline**: Workbox precaches app shell, `tour.json`, `route.geojson`, both map
   styles, illustrations and icons. PMTiles/audio/online tiles are runtime-cached
   (see above). Instant start online; offline copy works after first load.
-- **Route**: street-snapped walking route 1→10 (open route, ends at La Fortaleza;
-  not a closed loop), 4,017 m, OSRM foot profile via routing.openstreetmap.de
-  (FOSSGIS) on OSM data, retrieved 2026-12-30. Note the real routed distance is
-  ~4.0 km, not the 2.4 km straight-line estimate used in early drafts.
+- **Route**: street-snapped walking route 1→10 (open route, ends at Plaza de
+  Armas; not a closed loop), 3,628 m, OSRM foot profile via
+  routing.openstreetmap.de (FOSSGIS) on OSM data, re-snapped 2026-12-31.
+  Order ends 8 Paseo de la Princesa → 9 La Fortaleza → 10 Plaza de Armas
+  (closest-points sequence, no uphill/downhill backtrack; field-test reorder).
+  Note: stop ids/files are keyed to place, not order — `stop_09` files
+  (scripts/audio/illustration) are Plaza de Armas (order 10) and `stop_10`
+  files are La Fortaleza (order 9).
 - **Mock GPS**: append `?dev=1` — slider + play/pause walks the route (arc-length
   interpolation over the snapped geometry), tap map to drop the mock position.
   Use this to test geofence entry/visited states indoors.
@@ -118,7 +125,7 @@ and audio paths are relative), so both the Netlify root and the Pages
 
 <!-- deploy trigger 2026-12-30 -->
 
-## Paywall (full lock-in: all 10 stops locked, $9 placeholder)
+## Paywall (full lock-in: all 10 stops locked, $5.99)
 
 Config in `src/config.js`: `FREE_STOPS`, `PRICE_LABEL`, `PAYMENT_LINK_URL`
 (empty = "Coming soon" disabled button), `VERIFY_ENDPOINT`.

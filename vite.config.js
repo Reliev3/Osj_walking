@@ -3,7 +3,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 // Audio runtime caches: one per language, versioned from tour.json audioVersion.
 // Keep these in sync with public/data/tour.json.
-const AUDIO_VERSIONS = { en: 1, es: 1, fr: 1, de: 1, pt: 1 };
+const AUDIO_VERSIONS = { en: 2, es: 1, fr: 1, de: 1, pt: 1 };
 const audioRuntimeCaches = Object.entries(AUDIO_VERSIONS).map(([lang, v]) => ({
   urlPattern: new RegExp(`/assets/audio/${lang}/.*\\.mp3$`),
   handler: 'CacheFirst',
@@ -17,6 +17,7 @@ const audioRuntimeCaches = Object.entries(AUDIO_VERSIONS).map(([lang, v]) => ({
 
 export default defineConfig({
   base: './',
+  build: { rollupOptions: { input: { main: 'index.html', app: 'app.html' } } },
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
@@ -32,6 +33,8 @@ export default defineConfig({
         theme_color: '#F0EDE6',
         background_color: '#F0EDE6',
         display: 'standalone',
+        start_url: 'app.html',
+        scope: './',
         orientation: 'portrait',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -39,6 +42,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        navigateFallback: 'app.html',
+        navigateFallbackDenylist: [/^\/$/, /^\/index\.html$/],
         globPatterns: ['**/*.{js,mjs,css,html,webp,png,json,geojson}'],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         runtimeCaching: [

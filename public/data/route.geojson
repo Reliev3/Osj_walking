@@ -6,12 +6,11 @@
       "properties": {
         "featureType": "route",
         "name": "Old San Juan Classic Loop",
-        "distance_m": 4017,
-        "duration_s": 3219,
-        "note": "Street-snapped walking route 1→10 (open), OSRM foot via routing.openstreetmap.de, coords audited vs OSM 2026-12-31"
+        "distance_m": 3628,
+        "duration_s": 2908,
+        "note": "Street-snapped walking route 1→10 (open, ends Plaza de Armas; 9=La Fortaleza), OSRM foot via routing.openstreetmap.de, reordered 2026-12-31"
       },
       "geometry": {
-        "type": "LineString",
         "coordinates": [
           [
             -66.112268,
@@ -714,6 +713,26 @@
             18.464206
           ],
           [
+            -66.119656,
+            18.46414
+          ],
+          [
+            -66.119437,
+            18.463896
+          ],
+          [
+            -66.119385,
+            18.463866
+          ],
+          [
+            -66.119437,
+            18.463896
+          ],
+          [
+            -66.119656,
+            18.46414
+          ],
+          [
             -66.119567,
             18.464786
           ],
@@ -780,84 +799,9 @@
           [
             -66.11673,
             18.465418
-          ],
-          [
-            -66.117125,
-            18.465327
-          ],
-          [
-            -66.11713,
-            18.465349
-          ],
-          [
-            -66.117928,
-            18.465197
-          ],
-          [
-            -66.117979,
-            18.465192
-          ],
-          [
-            -66.118874,
-            18.465006
-          ],
-          [
-            -66.119112,
-            18.46496
-          ],
-          [
-            -66.119139,
-            18.465076
-          ],
-          [
-            -66.11919,
-            18.465273
-          ],
-          [
-            -66.119222,
-            18.465252
-          ],
-          [
-            -66.119377,
-            18.465197
-          ],
-          [
-            -66.119464,
-            18.465174
-          ],
-          [
-            -66.119499,
-            18.465161
-          ],
-          [
-            -66.119488,
-            18.465124
-          ],
-          [
-            -66.119487,
-            18.464974
-          ],
-          [
-            -66.119553,
-            18.464831
-          ],
-          [
-            -66.119567,
-            18.464786
-          ],
-          [
-            -66.119656,
-            18.46414
-          ],
-          [
-            -66.119437,
-            18.463896
-          ],
-          [
-            -66.119385,
-            18.463866
           ]
-        ]
+        ],
+        "type": "LineString"
       }
     },
     {
@@ -993,7 +937,7 @@
       "properties": {
         "featureType": "stop",
         "id": "stop_09",
-        "order": 9,
+        "order": 10,
         "trigger_radius_m": 25
       },
       "geometry": {
@@ -1009,7 +953,7 @@
       "properties": {
         "featureType": "stop",
         "id": "stop_10",
-        "order": 10,
+        "order": 9,
         "trigger_radius_m": 25
       },
       "geometry": {
