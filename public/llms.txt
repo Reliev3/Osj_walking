@@ -5,7 +5,7 @@
 ## Key facts
 - Route: Plaza Colón → Castillo San Cristóbal → Calle Norzagaray & La Perla → El Morro → Cuartel de Ballajá → Catedral → Puerta de San Juan → Paseo de la Princesa → La Fortaleza → Plaza de Armas
 - Price: $5.99 + tax one-time (ship excursions ~$65/person)
-- Languages: English narration; transcripts in English, Spanish, French, German, Portuguese
+- Language: English narration and transcripts
 - Ideal for cruise passengers with a few hours in port; piers 3/4 are a short walk from the route
 - No app store or account: runs in the phone browser at https://cartomapa.com/
 

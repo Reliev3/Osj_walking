@@ -617,12 +617,19 @@ async function init() {
   tour = await tourRes.json();
   const route = await routeRes.json();
   routeCoords = route.features.find((f) => f.properties.featureType === 'route').geometry.coordinates;
-  lang = store.lang && tour.languages[store.lang] ? store.lang : tour.defaultLanguage;
+  // Campaign: English only (other languages have no narration yet).
+  // Data for ES/FR/DE/PT stays in tour.json; flip this to restore selector.
+  const ENGLISH_ONLY = true;
+  lang = ENGLISH_ONLY ? 'en'
+    : (store.lang && tour.languages[store.lang] ? store.lang : tour.defaultLanguage);
+  if (ENGLISH_ONLY) store.lang = 'en';
   renderOverlay();
 
-  // Language selector
+  // Language selector (hidden while ENGLISH_ONLY)
   const sel = $('lang-selector');
+  if (ENGLISH_ONLY) sel.classList.add('hidden');
   for (const [code, meta] of Object.entries(tour.languages)) {
+    if (ENGLISH_ONLY && code !== 'en') continue;
     const b = document.createElement('button');
     b.textContent = meta.label;
     b.dataset.lang = code;
