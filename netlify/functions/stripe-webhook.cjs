@@ -6,7 +6,7 @@
 //   RESEND_API_KEY         re_... from resend.com (domain cartomapa.com verified)
 //   UNLOCK_SECRET          existing; mints OSJ1.<payload>.<hmac> tokens
 //   FROM_EMAIL             optional, default tours@cartomapa.com
-//   REPLY_TO               optional, default julian.salcedo.martir@gmail.com
+//   REPLY_TO               optional, default jsm19k@gmail.com
 //   RESEND_API_BASE        optional override (tests only)
 const crypto = require('crypto');
 
@@ -45,7 +45,7 @@ function mintToken(sessionId, secret) {
 async function sendUnlockEmail(email, token) {
   const base = process.env.RESEND_API_BASE || 'https://api.resend.com';
   const from = `Cartomapa Tours <${process.env.FROM_EMAIL || 'tours@cartomapa.com'}>`;
-  const replyTo = process.env.REPLY_TO || 'julian.salcedo.martir@gmail.com';
+  const replyTo = process.env.REPLY_TO || 'jsm19k@gmail.com';
   const link = `https://cartomapa.com/app?unlock=${token}`;
   const res = await fetch(`${base}/emails`, {
     method: 'POST',
